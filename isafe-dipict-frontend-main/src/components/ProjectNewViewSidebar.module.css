@@ -1,0 +1,389 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 64px; /* match AppShell header h-16 (64px) */
+  height: calc(100vh - 64px);
+  width: 256px; /* w-64 */
+  z-index: 40;
+  background: #1d2027;
+  border-right: 1px solid rgba(255, 255, 255, 0.08); /* outline-variant/15 */
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  transition: width var(--motion-fast);
+}
+
+.sidebarCollapsed {
+  width: 72px;
+}
+
+.sidebarHeader {
+  padding: 0 24px;
+  margin-bottom: 12px;
+}
+
+.projectTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebarToggle {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(179, 189, 204, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.sidebarToggle:hover {
+  background: rgba(50, 53, 60, 0.45);
+  color: var(--color-text-primary);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.projectIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(93, 142, 239, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.projectText {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarCollapsed .projectText {
+  display: none;
+}
+
+.projectName {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #aec6ff;
+}
+
+.projectSubtitle {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: #b4bcc8;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(179, 189, 204, 0.22) transparent;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: rgba(179, 189, 204, 0.22);
+  border-radius: 999px;
+}
+
+.nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(179, 189, 204, 0.34);
+}
+
+.section {
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.sectionTopRow {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.sectionTopRow .sectionButton {
+  flex: 1;
+  min-width: 0;
+}
+
+.hintTrigger {
+  flex-shrink: 0;
+  width: 22px;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(179, 189, 204, 0.22);
+  cursor: help;
+  padding: 0;
+  transition:
+    color var(--motion-fast),
+    background var(--motion-fast);
+}
+
+.hintTrigger:hover {
+  color: rgba(179, 189, 204, 0.52);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.sectionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  background: transparent;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+  color: var(--color-text-secondary);
+}
+
+.sectionButton:hover {
+  background: rgba(50, 53, 60, 0.45);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+}
+
+.sectionButtonOpen {
+  background: rgba(50, 53, 60, 0.3);
+  border-color: transparent;
+  color: #aec6ff;
+}
+
+.sectionButtonActive {
+  background: rgba(174, 198, 255, 0.05); /* primary/5 */
+  border-right: 2px solid #aec6ff;
+  border-color: transparent;
+  color: #aec6ff;
+  padding-right: calc(var(--space-12) - 2px); /* compensate for 2px border */
+}
+
+.sectionButtonLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.sectionIcon {
+  display: inline-flex;
+}
+
+.sectionIcon :global(.material-symbols-outlined) {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sectionChevron {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.sectionChevron :global(.material-symbols-outlined) {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(179, 189, 204, 0.85);
+}
+
+.iconButton {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.sectionBody {
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pidsBody {
+  margin-top: 6px;
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.projectBody {
+  margin-top: 6px;
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  padding-left: 16px;
+}
+
+.nestedLink {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+.nestedLink:hover {
+  color: var(--color-primary);
+  background: rgba(174, 198, 255, 0.07);
+}
+
+.nestedLinkActive {
+  color: #aec6ff;
+  background: rgba(174, 198, 255, 0.06);
+}
+
+.nestedUpcoming {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 10px;
+  color: rgba(179, 189, 204, 0.5);
+  cursor: not-allowed;
+}
+
+.pidRow {
+  width: calc(100% - 14px);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+  color: rgba(195, 198, 212, 1);
+}
+
+.pidRow:hover {
+  background: rgba(50, 53, 60, 0.4);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+}
+
+.pidRowActive {
+  background: rgba(50, 53, 60, 0.6);
+  border-color: rgba(174, 198, 255, 0.35);
+  color: #aec6ff;
+}
+
+.pidRowIcon {
+  display: inline-flex;
+  color: inherit;
+}
+
+.pidRowIcon :global(.material-symbols-outlined) {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.pidRowText {
+  font-size: 11px;
+  font-weight: 650;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pidRowChevron {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nested {
+  margin-left: 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pidItem {
+  margin-bottom: 2px;
+}
+
+.overviewWrap {
+  padding: 8px 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 12px;
+}
+
+.sidebarCollapsed .overviewWrap :global(a) {
+  justify-content: center;
+}
+
+.sidebarCollapsed .sectionLabel,
+.sidebarCollapsed .sectionChevron {
+  display: none;
+}
+
+.sidebarCollapsed .sectionButton {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebarCollapsed .sectionButtonLeft {
+  justify-content: center;
+}
+
+.footerLinks {
+  margin-top: auto;
+  padding: 6px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+

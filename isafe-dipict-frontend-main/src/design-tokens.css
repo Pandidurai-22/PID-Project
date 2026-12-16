@@ -1,0 +1,135 @@
+/* Design system tokens - 8px scale.
+ * Theme: ISAFE compliance checker v2 (dark). */
+
+:root {
+  /* Spacing (8px scale) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Surface */
+  --color-surface-900: #10131a;
+  --color-surface-800: #252932;
+  --color-surface-750: #2a2f38;
+  --color-surface-700: #2f343d;
+  --color-surface-600: #3a4049;
+  --color-surface-500: #454b56;
+
+  /* Border */
+  --color-border: #3d4450;
+  --color-border-light: #4a525f;
+  --color-divider: rgba(255, 255, 255, 0.08);
+
+  /* Glass */
+  --glass-bg: rgba(37, 41, 50, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+
+  /* Accent */
+  --color-accent: #5b8def;
+  --color-accent-hover: #4a7de8;
+  --color-accent-active: #3a6de1;
+  --color-accent-light: rgba(91, 141, 239, 0.12);
+  --color-accent-lighter: rgba(91, 141, 239, 0.06);
+
+  /* Text */
+  --color-text-primary: #e0e2ec;
+  --color-text-secondary: #c3c6d4;
+  --color-text-tertiary: #bfc7d3;
+  --color-text-disabled: #6b7280;
+
+  /* Status */
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-error-bg: rgba(239, 68, 68, 0.15);
+  --color-warning-bg: rgba(245, 158, 11, 0.15);
+
+  /* Card */
+  --color-card: #2a2e37;
+  --color-card-hover: #323640;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  /* Aliases for existing components */
+  --color-header-bg: var(--color-surface-800);
+  --color-sidebar-bg: var(--color-surface-800);
+  --color-canvas-bg: var(--color-surface-900);
+  --color-surface: var(--color-surface-700);
+  --color-primary: var(--color-accent);
+  --color-primary-hover: var(--color-accent-hover);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --text-title: 1.25rem;
+  --text-body: 0.875rem;
+  --text-meta: 0.75rem;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Radius */
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  /* Layout */
+  --header-height: 48px;
+  --sidebar-width: 280px;
+
+  /* Elevation / shadow */
+  --elevation-0: none;
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --elevation-3: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+  /* Motion */
+  --motion-fast: 120ms ease;
+  --motion-normal: 200ms ease;
+  --motion-slow: 300ms ease;
+
+  /* Focus (keyboard-visible only) */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+  --focus-outline: 2px solid var(--color-accent);
+  --focus-outline-offset: 2px;
+
+  /* Semantic component aliases */
+  --panel-bg: var(--color-surface-800);
+  --toolbar-bg: var(--color-surface-700);
+  --tab-selected-bg: var(--color-accent);
+  --tab-selected-text: #ffffff;
+  --modal-surface: var(--color-surface-700);
+  --modal-overlay: var(--color-overlay);
+  --content-gutter: var(--space-24);
+  --content-max-width: 100%;
+
+  /* Transitions (legacy; prefer --motion-*) */
+  --transition-fast: var(--motion-fast);
+  --transition-normal: var(--motion-normal);
+}
+
+/* Responsive breakpoints (use in media queries) */
+@media (max-width: 1024px) {
+  :root {
+    --content-gutter: var(--space-16);
+    --content-max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --content-gutter: var(--space-12);
+    --sidebar-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --content-gutter: var(--space-8);
+  }
+}

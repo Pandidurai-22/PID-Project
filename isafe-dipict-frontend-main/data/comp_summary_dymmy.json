@@ -1,0 +1,360 @@
+{
+    "metadata": {
+      "project_id": "PRJ_001",
+      "p_and_id_id": "PID_001",
+      "run_id": "RUN_001",
+      "report_id": "component_summary"
+    },
+    "components": [
+        {
+          "component_id": "CMP_0001",
+          "tag_id": "V-101",
+          "class": "Valves & Actuators",
+          "type": "Isolation Valves",
+          "sub_type": "Gate Valve",
+          "description": "Manual gate valve used for pipeline isolation",
+          "confidence": 0.91,
+          "bounding_box": {"x_center":0.095583,"y_center":0.500942,"width":0.007585,"height":0.007982},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Valves & Actuators",
+            "type": "Isolation Valves",
+            "sub_type": "Gate Valve"
+          }
+        },
+        {
+          "component_id": "CMP_0002",
+          "tag_id": "FT-201",
+          "class": "Instrumentation & Controls",
+          "type": "Instrument",
+          "sub_type": "Flow Meter",
+          "description": "Instrument used to measure fluid flow rate",
+          "confidence": 0.89,
+          "bounding_box": {"x_center":0.321105,"y_center":0.219967,"width":0.004777,"height":0.008968},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Instrumentation & Controls",
+            "type": "Instrument",
+            "sub_type": "Flow Meter"
+          }
+        },
+        {
+          "component_id": "CMP_0003",
+          "tag_id": "FL-301",
+          "class": "Piping & Fittings",
+          "type": "Pipe Fitting",
+          "sub_type": "Flange",
+          "description": "Flange used for pipe connection",
+          "confidence": 0.87,
+          "bounding_box": {"x_center":0.683783,"y_center":0.227260,"width":0.004775,"height":0.008968},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Piping & Fittings",
+            "type": "Pipe Fitting",
+            "sub_type": "Flange"
+          }
+        },
+        {
+          "component_id": "CMP_0004",
+          "tag_id": "CN-101",
+          "class": "Process Pipelines (Connectors)",
+          "type": "Pipeline Connector",
+          "sub_type": "Connector In",
+          "description": "Connector indicating incoming pipeline connection",
+          "confidence": 0.90,
+          "bounding_box": {"x_center":0.571078,"y_center":0.277915,"width":0.004777,"height":0.008968},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Pipelines (Connectors)",
+            "type": "Pipeline Connector",
+            "sub_type": "Connector In"
+          }
+        },
+        {
+          "component_id": "CMP_0005",
+          "tag_id": "RV-101",
+          "class": "Safety & Relief Devices",
+          "type": "Relief Devices",
+          "sub_type": "Relief valve",
+          "description": "Valve used to release excess pressure",
+          "confidence": 0.86,
+          "bounding_box": {"x_center":0.501314,"y_center":0.405228,"width":0.004777,"height":0.008968},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Safety & Relief Devices",
+            "type": "Relief Devices",
+            "sub_type": "Relief valve"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0006",
+          "tag_id": "P-101",
+          "class": "Process Equipment",
+          "type": "Pump",
+          "sub_type": "Centrifugal Pump",
+          "description": "Pump used to transfer process fluids",
+          "confidence": 0.93,
+          "bounding_box": {"x_center":0.416137,"y_center":0.419762,"width":0.004376,"height":0.008968},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Pump",
+            "sub_type": "Centrifugal Pump"
+          }
+        },
+        {
+          "component_id": "CMP_0007",
+          "tag_id": "V-102",
+          "class": "Valves & Actuators",
+          "type": "Isolation Valves",
+          "sub_type": "Ball Valve",
+          "description": "Quarter turn valve for flow control",
+          "confidence": 0.88,
+          "bounding_box": {"x_center":0.219902,"y_center":0.117629,"width":0.030589,"height":0.007848},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Valves & Actuators",
+            "type": "Isolation Valves",
+            "sub_type": "Ball Valve"
+          }
+        },
+        {
+          "component_id": "CMP_0008",
+          "tag_id": "PV-101",
+          "class": "Process Equipment",
+          "type": "Pressure Vessel",
+          "sub_type": "Pressurized tank",
+          "description": "Tank designed to hold pressurized fluids",
+          "confidence": 0.91,
+          "bounding_box": {"x_center":0.200326,"y_center":0.055492,"width":0.030589,"height":0.007848},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Pressure Vessel",
+            "sub_type": "Pressurized tank"
+          }
+        },
+        {
+          "component_id": "CMP_0009",
+          "tag_id": "C-101",
+          "class": "Process Equipment",
+          "type": "Columns",
+          "sub_type": "Column",
+          "description": "Process column used for separation operations",
+          "confidence": 0.90,
+          "bounding_box": {"x_center":0.338904,"y_center":0.032847,"width":0.030589,"height":0.007848},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Columns",
+            "sub_type": "Column"
+          }
+        },
+        {
+          "component_id": "CMP_0010",
+          "tag_id": "HX-101",
+          "class": "Process Equipment",
+          "type": "Heat Exchangers",
+          "sub_type": "Shell & Tube Heat Exchanger",
+          "description": "Heat exchanger used to transfer heat between fluids",
+          "confidence": 0.92,
+          "bounding_box": {"x_center":0.339901,"y_center":0.049896,"width":0.031103,"height":0.008444},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Heat Exchangers",
+            "sub_type": "Shell & Tube Heat Exchanger"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0011",
+          "tag_id": "FM-101",
+          "class": "Instrumentation & Controls",
+          "type": "Instrument",
+          "sub_type": "Rotameter",
+          "description": "Variable area flow meter for flow measurement",
+          "confidence": 0.84,
+          "bounding_box": {"x_center":0.392539,"y_center":0.208056,"width":0.030431,"height":0.007848},
+          "status": "",
+          "comment": "",
+
+          "original_response": {
+            "class": "Instrumentation & Controls",
+            "type": "Instrument",
+            "sub_type": "Rotameter"
+          }
+        },
+        {
+          "component_id": "CMP_0012",
+          "tag_id": "R-101",
+          "class": "Process Equipment",
+          "type": "Reactors",
+          "sub_type": "Batch Reactor",
+          "description": "Reactor used for batch chemical reactions",
+          "confidence": 0.93,
+          "bounding_box": {"x_center":0.567055,"y_center":0.029483,"width":0.030429,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Reactors",
+            "sub_type": "Batch Reactor"
+          }
+        },
+        {
+          "component_id": "CMP_0013",
+          "tag_id": "R-102",
+          "class": "Process Equipment",
+          "type": "Reactors",
+          "sub_type": "Continuous Stirred tank reactor",
+          "description": "Continuous reactor with agitation",
+          "confidence": 0.91,
+          "bounding_box": {"x_center":0.613007,"y_center":0.131755,"width":0.030429,"height":0.008532},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Process Equipment",
+            "type": "Reactors",
+            "sub_type": "Continuous Stirred tank reactor"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0014",
+          "tag_id": "ST-101",
+          "class": "Piping & Fittings",
+          "type": "Pipe Fitting",
+          "sub_type": "Y-Type Strainer",
+          "description": "Strainer used to filter debris from pipelines",
+          "confidence": 0.87,
+          "bounding_box": {"x_center":0.610582,"y_center":0.146334,"width":0.030431,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Piping & Fittings",
+            "type": "Pipe Fitting",
+            "sub_type": "Y-Type Strainer"
+          }
+        },
+        {
+          "component_id": "CMP_0015",
+          "tag_id": "ST-102",
+          "class": "Piping & Fittings",
+          "type": "Pipe Fitting",
+          "sub_type": "Steam Trap",
+          "description": "Device used to discharge condensate",
+          "confidence": 0.85,
+          "bounding_box": {"x_center":0.809274,"y_center":0.038235,"width":0.031683,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Piping & Fittings",
+            "type": "Pipe Fitting",
+            "sub_type": "Steam Trap"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0016",
+          "tag_id": "M-101",
+          "class": "Utilities & Auxiliaries",
+          "type": "Electric",
+          "sub_type": "Electric Motor",
+          "description": "Motor used to drive rotating equipment",
+          "confidence": 0.89,
+          "bounding_box": {"x_center":0.808730,"y_center":0.092600,"width":0.030429,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Utilities & Auxiliaries",
+            "type": "Electric",
+            "sub_type": "Electric Motor"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0017",
+          "tag_id": "FA-101",
+          "class": "Safety & Relief Devices",
+          "type": "Fire Protection",
+          "sub_type": "Flame Arrestor",
+          "description": "Device used to prevent flame propagation",
+          "confidence": 0.88,
+          "bounding_box": {"x_center":0.811366,"y_center":0.114584,"width":0.030431,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Safety & Relief Devices",
+            "type": "Fire Protection",
+            "sub_type": "Flame Arrestor"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0018",
+          "tag_id": "SV-101",
+          "class": "Safety & Relief Devices",
+          "type": "Relief Devices",
+          "sub_type": "Safety Valve",
+          "description": "Automatic valve for pressure protection",
+          "confidence": 0.91,
+          "bounding_box": {"x_center":0.716957,"y_center":0.299223,"width":0.030431,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Safety & Relief Devices",
+            "type": "Relief Devices",
+            "sub_type": "Safety Valve"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0019",
+          "tag_id": "GV-201",
+          "class": "Valves & Actuators",
+          "type": "Isolation Valves",
+          "sub_type": "Globe Valve",
+          "description": "Valve used for throttling flow",
+          "confidence": 0.90,
+          "bounding_box": {"x_center":0.716097,"y_center":0.316827,"width":0.030431,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Valves & Actuators",
+            "type": "Isolation Valves",
+            "sub_type": "Globe Valve"
+          }
+        },
+  
+        {
+          "component_id": "CMP_0020",
+          "tag_id": "BV-201",
+          "class": "Valves & Actuators",
+          "type": "Isolation Valves",
+          "sub_type": "Butterfly valve",
+          "description": "Valve used for quick shutoff",
+          "confidence": 0.88,
+          "bounding_box": {"x_center":0.715809,"y_center":0.336502,"width":0.030429,"height":0.007846},
+          "status": "",
+          "comment": "",
+          "original_response": {
+            "class": "Valves & Actuators",
+            "type": "Isolation Valves",
+            "sub_type": "Butterfly valve"
+          }
+        }
+  
+    ]
+  }

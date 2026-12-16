@@ -1,0 +1,412 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas-bg);
+}
+
+/* Lock viewport on workspace so only sidebar/main scroll */
+.shell.workspaceRoute {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.header {
+  height: var(--header-height);
+  background: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--content-gutter);
+  flex-shrink: 0;
+  box-shadow: var(--elevation-1);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: color var(--motion-fast);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: opacity var(--motion-fast);
+}
+.brand:hover {
+  opacity: 0.95;
+}
+.brand:hover .logo {
+  color: var(--color-accent-hover);
+}
+
+.brandText {
+  color: inherit;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.nav a {
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  font-size: var(--text-body);
+  font-weight: 500;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius);
+  transition: color var(--motion-fast), background var(--motion-fast);
+}
+.nav a:hover {
+  color: var(--color-text-primary);
+  background: var(--glass-highlight);
+}
+.nav a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+.navActive {
+  color: var(--color-text-primary) !important;
+  background: var(--glass-highlight);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--text-meta);
+  color: var(--color-text-tertiary);
+}
+
+.headerDivider {
+  color: var(--color-divider);
+  user-select: none;
+}
+
+.profileHelp {
+  color: var(--color-text-secondary);
+  cursor: default;
+  transition: color var(--motion-fast);
+}
+.profileHelp:hover {
+  color: var(--color-text-primary);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--content-gutter);
+  /* Header is fixed; push content below it */
+  padding-top: calc(64px + var(--content-gutter));
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspaceContent {
+  overflow: hidden;
+}
+
+.homeContent {
+  /* Home page uses its own `main` padding to match stitch layout exactly. */
+  padding: 0;
+  padding-top: 0;
+}
+
+.projectNewViewContent {
+  padding: 0;
+  padding-top: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 var(--content-gutter);
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    min-height: var(--header-height);
+    height: auto;
+  }
+
+  .headerLeft {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .brandText {
+    font-size: 1rem;
+  }
+
+  .nav a {
+    padding: var(--space-8) var(--space-12);
+  }
+
+  .breadcrumbRow {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .breadcrumbActions {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumbRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .breadcrumbActionLabel {
+    display: none;
+  }
+}
+
+.breadcrumbRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.breadcrumbActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.breadcrumbActionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-700, #2f3746);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.breadcrumbActionLabel {
+  font-size: var(--text-meta);
+  color: var(--color-primary, #3b82f6);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary, #3b82f6) 16%, transparent);
+}
+
+.breadcrumbSelect {
+  min-width: 196px;
+  padding: 8px 32px 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: 999px;
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.1;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color-scheme: dark;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 1px), calc(100% - 11px) calc(50% - 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.breadcrumbSelect option {
+  background: var(--color-surface-700, #2f3746);
+  color: var(--color-text-primary, #f8fafc);
+}
+
+.breadcrumbSelect:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.breadcrumbSelect:focus {
+  outline: none;
+}
+
+.breadcrumbSelect:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary, #3b82f6) 35%, transparent);
+}
+
+.breadcrumbBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-surface-600);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: border-color var(--motion-fast), background var(--motion-fast);
+}
+
+.breadcrumbBtnIcon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+}
+
+.breadcrumbBtnIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.breadcrumbBtn:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-lighter);
+}
+
+.breadcrumbBtn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.breadcrumbBtnActive {
+  border-color: var(--color-accent);
+  background: var(--color-accent-lighter);
+  color: var(--color-accent);
+}
+
+/* New-view P&ID header: drawing + table visibility */
+.newViewPanelGroup {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(22, 24, 30, 0.95);
+  border: 1px solid rgba(66, 71, 82, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.newViewPanelDivider {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background: rgba(66, 71, 82, 0.55);
+  flex-shrink: 0;
+}
+
+.newViewPanelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #8b90a0;
+  font-family:
+    'Manrope',
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.newViewPanelBtn:hover {
+  color: #c8cbd6;
+  background: rgba(50, 53, 60, 0.55);
+}
+
+.newViewPanelBtn:focus-visible {
+  outline: 2px solid rgba(91, 141, 239, 0.5);
+  outline-offset: 2px;
+}
+
+.newViewPanelBtnActive {
+  color: #c8d8ff;
+  background: rgba(91, 141, 239, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(91, 141, 239, 0.28);
+}
+
+.newViewPanelBtnInactive {
+  color: #6d727f;
+}
+
+.newViewPanelBtnInactive .newViewPanelLabel {
+  opacity: 0.82;
+}
+
+.newViewPanelBtnInactive:hover {
+  color: #9ca3b0;
+}
+
+.newViewPanelBtnInactive:hover .newViewPanelLabel {
+  opacity: 1;
+}
+
+.newViewPanelBtnIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.newViewPanelBtnIcon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.newViewPanelLabel {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .newViewPanelLabel {
+    display: inline;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+

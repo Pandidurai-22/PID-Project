@@ -1,0 +1,126 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  line-height: 1;
+  padding: 0 var(--space-8);
+}
+
+.form {
+  padding: var(--space-24);
+}
+
+.formScrollable {
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  margin-bottom: var(--space-8);
+  padding-right: var(--space-4);
+}
+
+.label {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.required {
+  color: #b91c1c;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  margin-bottom: var(--space-16);
+  box-sizing: border-box;
+  color: #111827;
+  background: #f8fafc;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #64748b;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+
+.cancel {
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.submit {
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: var(--text-body);
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: var(--color-primary-hover);
+}
+
+.error {
+  color: var(--color-error, #b91c1c);
+  font-size: var(--text-body);
+  margin-bottom: var(--space-12);
+}

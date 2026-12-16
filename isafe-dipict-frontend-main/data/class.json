@@ -1,0 +1,344 @@
+[
+  {
+    "class": "Process Equipment",
+    "types": [
+      {
+        "type": "Storage Tank",
+        "subTypes": [
+          "Horizontal Tank – without Jacket",
+          "Horizontal Tank – Full Jacket",
+          "Horizontal Tank – Limpet Jacket",
+          "Vertical Tank – without Jacket",
+          "Vertical Tank – Full Jacket",
+          "Vertical Tank – Limpet Jacket",
+          "Buffer Tank"
+        ]
+      },
+      {
+        "type": "Pressure Vessel",
+        "subTypes": [
+          "Pressurized tank",
+          "Bullet",
+          "Sphere",
+          "Buffer Vessel",
+          "Vent Pot",
+          "Expansion Pot",
+          "Bubbler Tank"
+        ]
+      },
+      {
+        "type": "Reactors",
+        "subTypes": [
+          "Batch Reactor",
+          "Plug flow reactor",
+          "Continuous Stirred tank reactor"
+        ]
+      },
+      {
+        "type": "Columns",
+        "subTypes": [
+          "Column",
+          "Packed Column",
+          "Tray Column"
+        ]
+      },
+      {
+        "type": "Heat Exchangers",
+        "subTypes": [
+          "Shell & Tube Heat Exchanger",
+          "Plate Heat Exchanger",
+          "Tubular Heat Exchanger"
+        ]
+      },
+      {
+        "type": "Evaporator",
+        "subTypes": [
+          "Agitated Thin Film Evaporator (ATFE)"
+        ]
+      },
+      {
+        "type": "Filter",
+        "subTypes": [
+          "Agitated Nutsche Filter (ANF)",
+          "Agitated Nutsche Filter and Dryer (ANFD)",
+          "Fundabac",
+          "Bag Filter",
+          "Filter (General)"
+        ]
+      },
+      {
+        "type": "Dryer",
+        "subTypes": [
+          "Helix Dryer",
+          "Helical Dryer"
+        ]
+      },
+      {
+        "type": "Mixer / Blender",
+        "subTypes": [
+          "Ribbon Blender",
+          "Static Mixer"
+        ]
+      },
+      {
+        "type": "Solid Handling Equipment",
+        "subTypes": [
+          "Hopper",
+          "Double Valve Hopper",
+          "Rotary Air Lock Valve (RAL)",
+          "Powder Transfer System (PTS)"
+        ]
+      },
+      {
+        "type": "Centrifuge",
+        "subTypes": [
+          "Centrifuge",
+          "Peeler Centrifuge"
+        ]
+      },
+      {
+        "type": "Pump",
+        "subTypes": [
+          "Centrifugal Pump",
+          "Positive Displacement pump",
+          "Gear Pump",
+          "Screw Pump",
+          "Booster Pump",
+          "AODD Pump",
+          "Liquid Ring Pump",
+          "Dry Vacuum Pump"
+        ]
+      },
+      {
+        "type": "Blowers",
+        "subTypes": [
+          "Blower"
+        ]
+      },
+      {
+        "type": "Compressor",
+        "subTypes": [
+          "Compressor"
+        ]
+      },
+      {
+        "type": "Jet Device",
+        "subTypes": [
+          "Ejector"
+        ]
+      },
+      {
+        "type": "Packaging system",
+        "subTypes": [
+          "Packing system",
+          "Big Bag system",
+          "Dust Collector"
+        ]
+      },
+      {
+        "type": "Fired & Thermal Equipment",
+        "subTypes": [
+          "Boiler",
+          "Thermic Fluid Heater",
+          "Furnace / Fired Heater",
+          "Air Cooler (Fin Fan Cooler)"
+        ]
+      },
+      {
+        "type": "Cooling & Refrigeration systems",
+        "subTypes": [
+          "Cooling Tower",
+          "Chiller"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Process Pipelines (Connectors)",
+    "types": [
+      {
+        "type": "Pipeline Connector",
+        "subTypes": [
+          "Connector In",
+          "Connector Out",
+          "Vent To Atmosphere"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Piping & Fittings",
+    "types": [
+      {
+        "type": "Pipe Fitting",
+        "subTypes": [
+          "Flexible Hose",
+          "Concentric Pipe Reducer",
+          "Eccentric Pipe Reducer",
+          "Flange",
+          "Nozzle",
+          "Bellow Explosion Joint",
+          "Y-Type Strainer",
+          "Basket type strainer",
+          "Temporary Strainer",
+          "Spectacle bling (NO)",
+          "Spectacle bling (NC)",
+          "Orifice",
+          "Steam Trap"
+        ]
+      },
+      {
+        "type": "Insulations",
+        "subTypes": [
+          "Insulation (Pipeline)",
+          "Insulation with Heat Tracing (Pipeline)",
+          "Insulation (Equipment)"
+        ]
+      },
+      {
+        "type": "Drain",
+        "subTypes": [
+          "Drain"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Valves & Actuators",
+    "types": [
+      {
+        "type": "Isolation Valves",
+        "subTypes": [
+          "Gate Valve",
+          "Globe Valve",
+          "Ball Valve",
+          "Butterfly valve",
+          "Plug Valve",
+          "Valve General",
+          "Valve Closed",
+          "Check Valve (NRV)",
+          "Diaphragm Valve",
+          "Needle Valve",
+          "Flush Bottom Valve",
+          "-Way Valve",
+          "Solenoid Actuated Valve",
+          "Pneumatic Actuated Valve"
+        ]
+      },
+      {
+        "type": "Emergency Shutdown Valve",
+        "subTypes": [
+          "Emergency Shutdown Valve"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Instrumentation & Controls",
+    "types": [
+      {
+        "type": "Instrument",
+        "subTypes": [
+          "Instrument (Local Mounted)",
+          "Instrument (DCS Mounted)",
+          "Flow Meter",
+          "Rotameter",
+          "Coriolis Flow meter",
+          "Magnetic Flow meter",
+          "pH Meter",
+          "Conductivity Meter",
+          "Density Meter",
+          "Air Filter Regulator"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Safety & Relief Devices",
+    "types": [
+      {
+        "type": "Relief Devices",
+        "subTypes": [
+          "Relief valve",
+          "Safety Valve",
+          "Regulating Valve",
+          "Rupture Disc",
+          "Breather Valve"
+        ]
+      },
+      {
+        "type": "Fire Protection",
+        "subTypes": [
+          "Flame Arrestor",
+          "Sprinkler"
+        ]
+      },
+      {
+        "type": "Static Protection",
+        "subTypes": [
+          "Earthing"
+        ]
+      },
+      {
+        "type": "Emergency Vent",
+        "subTypes": [
+          "Emergency Vent"
+        ]
+      },
+      {
+        "type": "Gas Sensors / Detectors",
+        "subTypes": [
+          "Gas Sensors / Detectors"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Utilities & Auxiliaries",
+    "types": [
+      {
+        "type": "Cleaning System",
+        "subTypes": [
+          "Spray ball"
+        ]
+      },
+      {
+        "type": "Heating systems",
+        "subTypes": [
+          "Hot water Tub",
+          "Drum Heater"
+        ]
+      },
+      {
+        "type": "Electric",
+        "subTypes": [
+          "Electric Motor"
+        ]
+      }
+    ]
+  },
+  {
+    "class": "Miscellaneous",
+    "types": [
+      {
+        "type": "Sample point",
+        "subTypes": [
+          "Sample point (Open)",
+          "Closed Sample Point"
+        ]
+      },
+      {
+        "type": "View Glass",
+        "subTypes": [
+          "View Glass"
+        ]
+      },
+      {
+        "type": "Drum",
+        "subTypes": [
+          "Drum"
+        ]
+      }
+    ]
+  }
+]

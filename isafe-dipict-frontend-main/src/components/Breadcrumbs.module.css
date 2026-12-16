@@ -1,0 +1,23 @@
+.crumb {
+  font-size: var(--text-meta);
+  color: var(--color-text-secondary);
+}
+
+.crumb a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  color: var(--color-primary);
+}
+
+.sep {
+  margin: 0 var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.current {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}

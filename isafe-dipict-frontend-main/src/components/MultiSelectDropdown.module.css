@@ -1,0 +1,125 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.button {
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: rgba(37, 41, 50, 0.6);
+  color: var(--color-text-primary);
+  min-width: 0;
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.button:hover {
+  background: var(--color-surface-600, rgba(0, 0, 0, 0.04));
+}
+
+.chev {
+  color: var(--color-text-tertiary);
+}
+
+.buttonText {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.buttonLabel {
+  font-size: var(--text-meta);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.01em;
+}
+
+.buttonValue {
+  font-size: var(--text-meta);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: 1400;
+  min-width: 280px;
+  max-width: 360px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.popoverHeader {
+  padding: var(--space-10) var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.popoverTitle {
+  margin: 0;
+  font-size: var(--text-meta, 0.75rem);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.linkBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0;
+  font-size: var(--text-meta, 0.75rem);
+  font-weight: 600;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.list {
+  max-height: 280px;
+  overflow: auto;
+  padding: var(--space-8) var(--space-12);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-8) 0;
+  cursor: pointer;
+}
+
+.item input {
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--text-body);
+  word-break: break-word;
+}

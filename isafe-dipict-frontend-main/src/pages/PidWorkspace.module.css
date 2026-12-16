@@ -1,0 +1,229 @@
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--content-gutter)) calc(-1 * var(--content-gutter));
+}
+
+.sidebarWrap {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebarFill {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidebarResizeHandle {
+  flex: 0 0 4px;
+  min-width: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-border);
+  cursor: col-resize;
+  transition: background var(--motion-fast);
+}
+
+.sidebarResizeHandle:hover,
+.sidebarResizeHandleActive {
+  background: var(--color-border-light);
+}
+
+.resizeGrip {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface-800);
+  pointer-events: auto;
+  cursor: move;
+}
+
+.sidebarResizeHandle:hover .resizeGrip,
+.sidebarResizeHandleActive .resizeGrip,
+.splitDivider:hover .resizeGrip,
+.splitDividerResizing .resizeGrip {
+  background: var(--color-accent-hover);
+  box-shadow: 0 0 0 2px var(--color-surface-800);
+}
+
+.workspace .main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas-bg);
+}
+
+.splitContainer {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.splitContainerSingle .splitLeft,
+.splitContainerSingle .splitRight {
+  flex: 1 1 100% !important;
+  min-width: 0;
+}
+
+.splitLeft {
+  min-width: 280px;
+  flex: 0 0 60%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.splitRight {
+  min-width: 320px;
+  flex: 1 1 40%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.splitDivider {
+  flex: 0 0 4px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Narrow visual seam; keep width for hit target */
+  background: linear-gradient(
+    90deg,
+    transparent 0 1px,
+    var(--color-border) 1px,
+    color-mix(in srgb, var(--color-border) 65%, var(--color-canvas-bg)) 2px,
+    var(--color-border) 3px,
+    transparent 3px 100%
+  );
+  cursor: col-resize;
+  transition: background var(--motion-fast);
+  position: relative;
+}
+
+.splitDivider:hover,
+.splitDivider:active,
+.splitDividerResizing {
+  background: var(--color-border-light);
+}
+
+.splitRightInner {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--color-canvas-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-500) transparent;
+}
+
+.splitRightInner::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.splitRightInner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.splitRightInner::-webkit-scrollbar-thumb {
+  background: var(--color-surface-500);
+  border-radius: 3px;
+}
+
+/* Paired canvas + results: square tops (flush under app header), rounded bottom outer corners */
+.splitContainer:not(.splitContainerSingle) .splitLeft > :first-child {
+  border-right: none;
+  border-radius: 0 0 0 var(--radius-lg);
+  box-shadow: none;
+}
+
+.splitContainer:not(.splitContainerSingle) .splitRightInner > :first-child {
+  border-left: none;
+  border-radius: 0 0 var(--radius-lg) 0;
+  box-shadow: none;
+}
+
+.splitContainer:not(.splitContainerSingle) .splitRightInner > .resultsPlaceholder {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-left: none;
+  border-radius: 0 0 var(--radius-lg) 0;
+  box-shadow: none;
+}
+
+.resultsPlaceholder {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+}
+
+.resultsPlaceholderHint {
+  margin-top: var(--space-8);
+  font-size: var(--text-meta);
+}
+
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+  }
+
+  .sidebarWrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .sidebarResizeHandle {
+    display: none;
+  }
+
+  .workspace .main {
+    min-height: 200px;
+  }
+
+  .splitContainer {
+    flex-direction: column;
+  }
+
+  .splitLeft,
+  .splitRight {
+    min-width: 0;
+    min-height: 200px;
+  }
+
+  .splitDivider {
+    flex: 0 0 6px;
+    cursor: row-resize;
+  }
+}

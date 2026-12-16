@@ -1,0 +1,31 @@
+.wrap {
+  padding: var(--space-24);
+}
+
+.line {
+  height: 24px;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-600) 25%,
+    var(--color-surface-500) 50%,
+    var(--color-surface-600) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-12);
+}
+
+.line:last-child {
+  margin-bottom: 0;
+  width: 60%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

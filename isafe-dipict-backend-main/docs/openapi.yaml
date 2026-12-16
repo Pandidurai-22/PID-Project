@@ -1,0 +1,1307 @@
+openapi: 3.0.3
+info:
+  title: isafe-dipict-backend API
+  version: 0.1.0
+  description: |
+    API specification for the isafe-dipict backend. Data under `data/application/`.
+
+    - **Projects** – create, list, get, update, delete (JSON).
+    - **PNIDs** – scoped to a project. Create uses **multipart/form-data** with
+      **images** (one or more files) and optional **notes**; one PNID per image.
+      GET by ID returns PNID plus normalized image (base64), and run lists with
+      status for component-summary, tag-verification, and vetting-compliance.
+
+servers:
+  - url: https://api.example.com
+    description: Production (placeholder)
+  - url: http://localhost:8000
+    description: Local development (placeholder)
+
+paths:
+  /projects:
+    get:
+      summary: List projects
+      description: Returns a paginated list of projects.
+      tags: [Projects]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip.
+      responses:
+        '200':
+          description: List of projects.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Project'
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      summary: Create project
+      description: Creates a new project.
+      tags: [Projects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreateRequest'
+      responses:
+        '201':
+          description: Project created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /projects/{projectId}:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Unique project identifier.
+    get:
+      summary: Get project by ID
+      tags: [Projects]
+      responses:
+        '200':
+          description: Project details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update project
+      description: Partially updates a project.
+      tags: [Projects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectUpdateRequest'
+      responses:
+        '200':
+          description: Updated project.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete project
+      description: Soft- or hard-delete behavior TBD.
+      tags: [Projects]
+      responses:
+        '204':
+          description: Project deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/components-summary:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+    get:
+      summary: Get combined component summary for project
+      description: >
+        Returns project details, a per-P&ID latest component-summary run status list
+        (runId/status are null when no run exists), and a combined list of components
+        from P&IDs whose latest run is **completed**. Each component includes pnid_id
+        (and run_id) for traceability.
+      tags: [ComponentsSummary]
+      responses:
+        '200':
+          description: Combined component summary for project.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectComponentsSummaryResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+    get:
+      summary: List PNIDs for project
+      tags: [PNIDs]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip.
+      responses:
+        '200':
+          description: List of PNIDs in the project.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pnid'
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Create P&ID(s) – single or batch
+      description: >
+        Creates one PNID per image. **multipart/form-data**: **images** (one or
+        more files; filename becomes sourceFilename), optional **notes**.
+      tags: [PNIDs]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - images
+              properties:
+                notes:
+                  type: string
+                  nullable: true
+                  description: Optional notes (applies to all when batch)
+                images:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: One or more P&ID image files
+      responses:
+        '201':
+          description: P&ID(s) created (one per image).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PnidBatchCreateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Unique PNID identifier within the project.
+    get:
+      summary: Get PNID by ID
+      description: >
+        Returns PNID metadata, normalizedImage (base64 or null), and run lists
+        with id/status for component-summary, tag-verification, vetting-compliance.
+      tags: [PNIDs]
+      responses:
+        '200':
+          description: PNID detail with normalized image and run lists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PnidDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update PNID
+      description: Partially updates PNID metadata. Image processing behavior TBD.
+      tags: [PNIDs]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PnidUpdateRequest'
+      responses:
+        '200':
+          description: Updated PNID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pnid'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete PNID
+      description: Soft- or hard-delete behavior TBD.
+      tags: [PNIDs]
+      responses:
+        '204':
+          description: PNID deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/component-summary/runs:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+    get:
+      summary: List component-summary runs for PNID
+      tags: [ComponentSummaryRuns]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip.
+      responses:
+        '200':
+          description: List of component-summary runs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AnalysisRun'
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Create component-summary run
+      description: Enqueues or records a new component-summary analysis run.
+      tags: [ComponentSummaryRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRunCreateRequest'
+      responses:
+        '201':
+          description: Component-summary run created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/component-summary/runs/{runId}:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+      - in: path
+        name: runId
+        required: true
+        schema:
+          type: string
+        description: Unique run identifier.
+    get:
+      summary: Get component-summary run by ID
+      description: >
+        Returns task status and report in a single response. No separate report
+        endpoint; this GET returns run metadata (e.g. status, created_at,
+        updated_at) plus the full component-summary report (metadata + components).
+      tags: [ComponentSummaryRuns]
+      responses:
+        '200':
+          description: Run task status and component-summary report.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComponentSummaryReport'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update component-summary run
+      description: >
+        Partially updates run metadata (status, reportPath, notes) and/or
+        components via componentDeletes, componentUpdates, and componentCreates.
+        Operations are applied in order: delete -> update -> create.
+        For created components, server sets component_id, status="user_added",
+        confidence=null. If an id exists in both deletes and updates, delete wins.
+      tags: [ComponentSummaryRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRunUpdateRequest'
+      responses:
+        '200':
+          description: Updated component-summary run.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete component-summary run
+      description: Soft- or hard-delete behavior TBD.
+      tags: [ComponentSummaryRuns]
+      responses:
+        '204':
+          description: Run deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/tag-verification/runs:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+    get:
+      summary: List tag-verification runs for PNID
+      tags: [TagVerificationRuns]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip.
+      responses:
+        '200':
+          description: List of tag-verification runs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AnalysisRun'
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Create tag-verification run
+      description: Enqueues or records a new tag-verification analysis run.
+      tags: [TagVerificationRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRunCreateRequest'
+      responses:
+        '201':
+          description: Tag-verification run created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/tag-verification/runs/{runId}:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+      - in: path
+        name: runId
+        required: true
+        schema:
+          type: string
+        description: Unique run identifier.
+    get:
+      summary: Get tag-verification run by ID
+      tags: [TagVerificationRuns]
+      parameters:
+        - in: query
+          name: original
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: Return immutable original report snapshot when true.
+      responses:
+        '200':
+          description: Tag-verification report payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagVerificationReport'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update tag-verification run
+      description: >
+        Partially updates run metadata and editable issue fields in the run report.
+        The immutable original snapshot remains unchanged.
+      tags: [TagVerificationRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagVerificationRunUpdateRequest'
+      responses:
+        '200':
+          description: Updated tag-verification run.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete tag-verification run
+      description: Soft- or hard-delete behavior TBD.
+      tags: [TagVerificationRuns]
+      responses:
+        '204':
+          description: Run deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/vetting-compliance/runs:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+    get:
+      summary: List vetting-compliance runs for PNID
+      tags: [VettingComplianceRuns]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of items to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of items to skip.
+      responses:
+        '200':
+          description: List of vetting-compliance runs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AnalysisRun'
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Create vetting-compliance run
+      description: Enqueues or records a new vetting-compliance analysis run.
+      tags: [VettingComplianceRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRunCreateRequest'
+      responses:
+        '201':
+          description: Vetting-compliance run created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /projects/{projectId}/pnids/{pnidId}/vetting-compliance/runs/{runId}:
+    parameters:
+      - in: path
+        name: projectId
+        required: true
+        schema:
+          type: string
+        description: Parent project identifier.
+      - in: path
+        name: pnidId
+        required: true
+        schema:
+          type: string
+        description: Parent PNID identifier.
+      - in: path
+        name: runId
+        required: true
+        schema:
+          type: string
+        description: Unique run identifier.
+    get:
+      summary: Get vetting-compliance run by ID
+      tags: [VettingComplianceRuns]
+      responses:
+        '200':
+          description: Vetting-compliance run details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update vetting-compliance run
+      description: Partially updates run metadata or status. Processing behavior TBD.
+      tags: [VettingComplianceRuns]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRunUpdateRequest'
+      responses:
+        '200':
+          description: Updated vetting-compliance run.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete vetting-compliance run
+      description: Soft- or hard-delete behavior TBD.
+      tags: [VettingComplianceRuns]
+      responses:
+        '204':
+          description: Run deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    Project:
+      type: object
+      description: High-level project entity. Actual fields TBD.
+      properties:
+        id:
+          type: string
+          description: Server-generated unique project identifier.
+          example: proj_123456
+        name:
+          type: string
+          description: Human-readable project name.
+          example: "Acme Safety Review"
+        description:
+          type: string
+          nullable: true
+          description: Optional project description.
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - createdAt
+        - updatedAt
+
+    ProjectCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+      required:
+        - name
+
+    ProjectUpdateRequest:
+      type: object
+      description: >
+        Partial update for a project. All fields optional; only provided
+        fields will be updated.
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+
+    Pnid:
+      type: object
+      description: PNID instance associated with a project.
+      properties:
+        id:
+          type: string
+          description: Unique PNID identifier.
+          example: pnid_abc123
+        projectId:
+          type: string
+        status:
+          type: string
+          example: pending
+        sourceFilename:
+          type: string
+          description: Original uploaded filename.
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        notes:
+          type: string
+          nullable: true
+      required:
+        - id
+        - projectId
+        - status
+        - sourceFilename
+        - createdAt
+        - updatedAt
+
+    RunSummary:
+      type: object
+      description: Single run with id and status.
+      properties:
+        id:
+          type: string
+          example: run_001
+        status:
+          type: string
+          description: pending, running, completed, failed
+      required:
+        - id
+        - status
+
+    PnidBatchCreateResponse:
+      type: object
+      description: Response for POST P&ID create (single or batch). One PNID per image.
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pnid'
+      required:
+        - items
+
+    PnidDetail:
+      type: object
+      description: >
+        GET PNID by ID. PNID fields plus normalizedImage (base64), and run
+        lists for component-summary, tag-verification, vetting-compliance.
+      allOf:
+        - $ref: '#/components/schemas/Pnid'
+        - type: object
+          properties:
+            normalizedImage:
+              type: string
+              nullable: true
+              description: Base64-encoded normalized P&ID image, or null.
+            componentSummaryRuns:
+              type: array
+              items:
+                $ref: '#/components/schemas/RunSummary'
+              default: []
+            tagVerificationRuns:
+              type: array
+              items:
+                $ref: '#/components/schemas/RunSummary'
+              default: []
+            vettingComplianceRuns:
+              type: array
+              items:
+                $ref: '#/components/schemas/RunSummary'
+              default: []
+
+    RunStatusMap:
+      type: object
+      description: Map of run ID to run status (legacy).
+      additionalProperties:
+        type: string
+
+    PnidCreateRequest:
+      type: object
+      description: >
+        Create uses multipart with **images** (files); sourceFilename comes from
+        each file's filename. Optional notes.
+      properties:
+        sourceFilename:
+          type: string
+        notes:
+          type: string
+          nullable: true
+      required:
+        - sourceFilename
+
+    PnidUpdateRequest:
+      type: object
+      description: Partial update for PNID metadata.
+      properties:
+        status:
+          type: string
+          description: New PNID status.
+        notes:
+          type: string
+          nullable: true
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+          nullable: true
+
+    AnalysisRun:
+      type: object
+      description: >
+        Generic analysis run associated with a PNID and analysis type
+        (component-summary, tag-verification, vetting-compliance, etc.).
+      properties:
+        id:
+          type: string
+          description: Unique run identifier.
+          example: run_001
+        projectId:
+          type: string
+          description: Owning project identifier.
+        pnidId:
+          type: string
+          description: Owning PNID identifier.
+        analysisType:
+          type: string
+          description: Logical type of analysis for this run.
+          example: component-summary
+        status:
+          type: string
+          description: High-level run status (e.g. queued, running, succeeded, failed).
+        createdAt:
+          type: string
+          format: date-time
+        startedAt:
+          type: string
+          format: date-time
+          nullable: true
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        reportPath:
+          type: string
+          nullable: true
+          description: Relative path to generated report (if applicable).
+      required:
+        - id
+        - projectId
+        - pnidId
+        - analysisType
+        - status
+        - createdAt
+
+    AnalysisRunCreateRequest:
+      type: object
+      description: >
+        Creates an analysis run. In many implementations the server will
+        infer analysisType from the URL and ignore any provided value.
+      properties:
+        analysisType:
+          type: string
+          description: Optional override for analysis type; usually implied by route.
+        notes:
+          type: string
+          nullable: true
+
+    AnalysisRunUpdateRequest:
+      type: object
+      description: >
+        Partial update for an analysis run. Optionally includes componentDeletes,
+        componentUpdates, and componentCreates for component-summary report edits.
+      properties:
+        status:
+          type: string
+          description: New run status.
+        reportPath:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        componentUpdates:
+          type: array
+          nullable: true
+          description: List of per-component edits; matched by component_id.
+          items:
+            $ref: '#/components/schemas/ComponentUpdate'
+        componentCreates:
+          type: array
+          nullable: true
+          description: >
+            New components to append. Server auto-generates component_id and
+            enforces status="user_added", confidence=null.
+          items:
+            $ref: '#/components/schemas/ComponentCreate'
+        componentDeletes:
+          type: array
+          nullable: true
+          description: List of component_id values to remove.
+          items:
+            type: string
+
+    TagVerificationIssueUpdate:
+      type: object
+      description: Partial update for one issue in editable tag-verification report.
+      required:
+        - Issue_ID
+      properties:
+        Issue_ID:
+          type: string
+        Issue Type:
+          type: string
+          nullable: true
+        Issue Description:
+          type: string
+          nullable: true
+        Severity:
+          type: string
+          nullable: true
+        Suggested Action:
+          type: string
+          nullable: true
+        Additional Comments:
+          type: string
+          nullable: true
+
+    TagVerificationRunUpdateRequest:
+      type: object
+      description: >
+        Partial update for tag-verification run metadata and editable issue fields.
+      properties:
+        status:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        issueUpdates:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/TagVerificationIssueUpdate'
+
+    TagVerificationReport:
+      type: object
+      description: Tag-verification report payload stored per run.
+      properties:
+        status:
+          type: string
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+      required:
+        - status
+        - count
+        - results
+
+    ComponentUpdate:
+      type: object
+      description: Partial update for a single component in the report.
+      required:
+        - component_id
+      properties:
+        component_id:
+          type: string
+          description: Id of the component to update (e.g. CMP_0001).
+        class:
+          type: string
+          nullable: true
+        type:
+          type: string
+          nullable: true
+        sub_type:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        comment:
+          type: string
+          nullable: true
+
+    ComponentCreate:
+      type: object
+      description: >
+        Input payload for creating a user-added component. Do not provide
+        component_id, status, or confidence; these are assigned by server.
+      required:
+        - tag_id
+        - class
+        - type
+        - sub_type
+        - description
+        - bounding_box
+        - original_response
+      properties:
+        tag_id:
+          type: string
+        class:
+          type: string
+        type:
+          type: string
+        sub_type:
+          type: string
+        description:
+          type: string
+        comment:
+          type: string
+          nullable: true
+        bounding_box:
+          type: object
+          description: Coordinate payload from client.
+          additionalProperties: true
+        original_response:
+          type: object
+          description: Original classifier structure for traceability.
+          additionalProperties: true
+
+    ComponentSummaryReport:
+      type: object
+      description: >
+        Single response for GET component-summary run: task status and full
+        report. Matches data/dummy_response/comp_summary_dymmy.json.
+      properties:
+        metadata:
+          type: object
+          description: Run and report metadata; includes task status and timestamps.
+          properties:
+            project_id:
+              type: string
+            p_and_id_id:
+              type: string
+            run_id:
+              type: string
+            report_id:
+              type: string
+            status:
+              type: string
+              description: Run task status (e.g. completed, running, failed).
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+          required:
+            - project_id
+            - p_and_id_id
+            - run_id
+            - report_id
+            - status
+            - created_at
+            - updated_at
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComponentSummaryItem'
+      required:
+        - metadata
+        - components
+
+    ComponentSummaryItem:
+      type: object
+      properties:
+        pnid_id:
+          type: string
+          description: PNID identifier this component came from (project combined view).
+        run_id:
+          type: string
+          description: Run identifier this component came from (project combined view).
+        component_id:
+          type: string
+        tag_id:
+          type: string
+        class:
+          type: string
+        type:
+          type: string
+        sub_type:
+          type: string
+        description:
+          type: string
+        confidence:
+          type: number
+          format: float
+        bounding_box:
+          type: object
+          properties:
+            x_center:
+              type: number
+              format: float
+            y_center:
+              type: number
+              format: float
+            width:
+              type: number
+              format: float
+            height:
+              type: number
+              format: float
+          required:
+            - x_center
+            - y_center
+            - width
+            - height
+        status:
+          type: string
+        comment:
+          type: string
+        original_response:
+          type: object
+          properties:
+            class:
+              type: string
+            type:
+              type: string
+            sub_type:
+              type: string
+      required:
+        - component_id
+        - tag_id
+        - class
+        - type
+        - sub_type
+        - description
+        - confidence
+        - bounding_box
+        - original_response
+
+    PnidComponentSummaryStatus:
+      type: object
+      description: Latest component-summary run status for a PNID (or null if none).
+      properties:
+        pnidId:
+          type: string
+        runId:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+          description: Run status from run_metadata.json (e.g. pending, running, completed, failed).
+      required:
+        - pnidId
+        - runId
+        - status
+
+    ProjectComponentsSummaryResponse:
+      type: object
+      description: Combined component-summary response for a project.
+      properties:
+        project:
+          $ref: '#/components/schemas/Project'
+        pnids:
+          type: array
+          items:
+            $ref: '#/components/schemas/PnidComponentSummaryStatus'
+          default: []
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComponentSummaryItem'
+          default: []
+      required:
+        - project
+        - pnids
+        - components
+
+  responses:
+    BadRequest:
+      description: Invalid request parameters or body.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+

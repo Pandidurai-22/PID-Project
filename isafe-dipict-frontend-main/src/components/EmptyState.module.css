@@ -1,0 +1,23 @@
+.wrap {
+  padding: var(--space-32);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.message {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.action {
+  margin-top: var(--space-16);
+}
+.action button,
+.action a {
+  transition: opacity var(--motion-fast);
+}
+.action button:hover,
+.action a:hover {
+  opacity: 0.9;
+}

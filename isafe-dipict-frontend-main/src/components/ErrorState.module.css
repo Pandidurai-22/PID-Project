@@ -1,0 +1,26 @@
+.wrap {
+  padding: var(--space-32);
+  text-align: center;
+}
+
+.message {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-body);
+  color: var(--color-error);
+}
+
+.retry {
+  padding: var(--space-12) var(--space-24);
+  background: var(--color-surface-600);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: border-color var(--motion-fast), color var(--motion-fast);
+}
+
+.retry:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
