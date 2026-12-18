@@ -1,0 +1,118 @@
+.wrap {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1c1412;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  border-color: #e7e2db;
+  background: #f7f5f2;
+}
+
+.avatar,
+.photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #9b1c1c;
+  color: #ffffff;
+  font-weight: 700;
+  object-fit: cover;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.photo {
+  width: 72px;
+  height: 72px;
+  font-size: 22px;
+}
+
+.triggerName {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  padding: 20px 16px 14px;
+  border: 1px solid #e7e2db;
+  border-top: 3px solid #9b1c1c;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(28, 20, 18, 0.12);
+  text-align: center;
+}
+
+.name {
+  margin: 12px 0 0;
+  color: #1c1412;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.email {
+  margin: 4px 0 0;
+  color: #4a403c;
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.meta {
+  margin: 8px 0 0;
+  color: #5c534c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.signOut {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid #9b1c1c;
+  background: #ffffff;
+  color: #7f1515;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  background: #f6e4e2;
+}
+
+@media (max-width: 640px) {
+  .triggerName {
+    display: none;
+  }
+}

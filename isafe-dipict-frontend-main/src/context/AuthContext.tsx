@@ -4,6 +4,7 @@ export type AuthUser = {
   id: string
   name: string
   email: string
+  avatar?: string
 }
 
 type StoredUser = AuthUser & { password: string }
@@ -12,7 +13,7 @@ type AuthContextValue = {
   user: AuthUser | null
   ready: boolean
   login: (email: string, password: string) => string | null
-  register: (name: string, email: string, password: string) => string | null
+  register: (name: string, email: string, password: string, avatar?: string | null) => string | null
   logout: () => void
 }
 
@@ -49,14 +50,16 @@ function readSession(): AuthUser | null {
     if (!parsed || typeof parsed !== 'object') return null
     const user = parsed as AuthUser
     if (!user.id || !user.name || !user.email) return null
-    return { id: user.id, name: user.name, email: user.email }
+    const avatar = typeof user.avatar === 'string' && user.avatar ? user.avatar : undefined
+    return { id: user.id, name: user.name, email: user.email, ...(avatar ? { avatar } : {}) }
   } catch {
     return null
   }
 }
 
 function toPublicUser(user: StoredUser): AuthUser {
-  return { id: user.id, name: user.name, email: user.email }
+  const avatar = typeof user.avatar === 'string' && user.avatar ? user.avatar : undefined
+  return { id: user.id, name: user.name, email: user.email, ...(avatar ? { avatar } : {}) }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -81,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(next)
         return null
       },
-      register(name, email, password) {
+      register(name, email, password, avatar) {
         const trimmedName = name.trim()
         const normalized = email.trim().toLowerCase()
         if (trimmedName.length < 2) return 'Enter your name.'
@@ -94,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           name: trimmedName,
           email: normalized,
           password,
+          ...(avatar ? { avatar } : {}),
         }
         localStorage.setItem(USERS_KEY, JSON.stringify([...users, next]))
         const session = toPublicUser(next)

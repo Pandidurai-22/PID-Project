@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Breadcrumbs } from './Breadcrumbs'
 import { InstituteBrand } from './InstituteBrand'
+import { ProfileMenu } from './ProfileMenu'
 import { useAuth } from '../context/AuthContext'
 import { useWorkspacePanel } from '../context/WorkspacePanelContext'
 import styles from './AppShell.module.css'
@@ -42,7 +43,7 @@ export function AppShell({ children }: AppShellProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const panel = useWorkspacePanel()
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
 
   useEffect(() => {
     const on = isDrawingOrCheckRoute(location.pathname)
@@ -160,19 +161,7 @@ export function AppShell({ children }: AppShellProps) {
                 </button>
               </div>
             ) : null}
-            <div className={styles.account}>
-              <span className={styles.accountName}>{user?.name ?? 'Signed in'}</span>
-              <button
-                type="button"
-                className={styles.signOut}
-                onClick={() => {
-                  logout()
-                  navigate('/')
-                }}
-              >
-                Sign out
-              </button>
-            </div>
+            {user ? <ProfileMenu /> : null}
           </div>
         </div>
       </header>

@@ -1,11 +1,11 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { InstituteBrand } from './InstituteBrand'
+import { ProfileMenu } from './ProfileMenu'
 import styles from '../pages/gate.module.css'
 
 export function PublicHeader() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user } = useAuth()
 
   return (
     <header className={styles.header}>
@@ -19,19 +19,10 @@ export function PublicHeader() {
         <div className={styles.headerActions}>
           {user ? (
             <>
-              <Link to="/dashboard" className={styles.primary}>
+              <Link to="/dashboard" className={styles.textLink}>
                 Dashboard
               </Link>
-              <button
-                type="button"
-                className={styles.signOut}
-                onClick={() => {
-                  logout()
-                  navigate('/')
-                }}
-              >
-                Sign out
-              </button>
+              <ProfileMenu />
             </>
           ) : (
             <>
