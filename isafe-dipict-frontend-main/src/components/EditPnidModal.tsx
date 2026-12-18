@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { env } from '../config/env'
+import { useDisplayImageUrl } from '../api/useDisplayImageUrl'
 import { usePnidDetail } from '../api/hooks/usePnids'
 import modalStyles from './CreateProjectModal.module.css'
 import layoutStyles from './EditPnidModal.module.css'
@@ -63,6 +64,7 @@ export function EditPnidModal({
     if (!raw || typeof raw !== 'string') return null
     return toAbsoluteImageUrl(env.apiBaseUrl, raw)
   }, [detailQuery.data])
+  const displayImageSrc = useDisplayImageUrl(imageSrc)
 
   const initialTagsKey = useMemo(() => initialTags.join('\u0001'), [initialTags])
 
@@ -224,9 +226,9 @@ export function EditPnidModal({
               {detailQuery.isError ? (
                 <p className={layoutStyles.previewMessage}>Could not load preview.</p>
               ) : null}
-              {imageSrc ? (
+              {displayImageSrc ? (
                 <img
-                  src={imageSrc}
+                  src={displayImageSrc}
                   alt={`P&amp;ID ${pnidId}`}
                   className={layoutStyles.previewImage}
                 />

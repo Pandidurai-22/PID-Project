@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { BoundingBox } from '../api/mappers/pnids'
+import { useDisplayImageUrl } from '../api/useDisplayImageUrl'
 import styles from './PidCanvasViewer.module.css'
 
 const MIN_ZOOM = 0.25
@@ -77,6 +78,7 @@ export function PidCanvasViewer({
   onRequestSelectComponents,
   onRequestToggleComponentSelection,
 }: PidCanvasViewerProps) {
+  const displayImageUrl = useDisplayImageUrl(imageUrl)
   const [zoom, setZoom] = useState(1)
   const [imgSize, setImgSize] = useState<{ w: number; h: number } | null>(null)
   const [boxDisplayMode, setBoxDisplayMode] = useState<'all' | 'selected'>('all')
@@ -391,7 +393,7 @@ export function PidCanvasViewer({
       >
         {children ?? (
           <>
-            {imageUrl ? (
+            {displayImageUrl ? (
               <div
                 ref={imageWrapperRef}
                 className={styles.imageWrapper}
@@ -405,7 +407,7 @@ export function PidCanvasViewer({
                 }
               >
                 <img
-                  src={imageUrl}
+                  src={displayImageUrl}
                   alt="P&ID drawing"
                   className={styles.pidImage}
                   style={

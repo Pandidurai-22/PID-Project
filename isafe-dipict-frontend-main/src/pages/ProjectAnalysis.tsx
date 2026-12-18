@@ -18,6 +18,7 @@ import type {
   ProjectComponentsSummaryComponent,
 } from '../api/types/projects'
 import { env } from '../config/env'
+import { useDisplayImageUrl } from '../api/useDisplayImageUrl'
 import modalStyles from '../components/RunResultView.module.css'
 import rawClassData from '../../data/class.json'
 import styles from './ProjectAnalysis.module.css'
@@ -436,6 +437,7 @@ export function ProjectAnalysis() {
     if (!raw || typeof raw !== 'string') return null
     return toAbsoluteImageUrl(env.apiBaseUrl, raw)
   }, [pnidDetailQuery.data?.normalizedImage, pnidDetailQuery.data?.imageUrl])
+  const drawerPnidImageSrc = useDisplayImageUrl(drawerPnidImageUrl)
 
   const drawerBoundingBox = detail?.bounding_box ?? null
   const previewZoomScale = 2.8
@@ -1609,7 +1611,7 @@ export function ProjectAnalysis() {
                         {pnidPreviewMode === 'zoomed' ? (
                           <div className={styles.drawerPnidCanvas} style={zoomedLayerStyle}>
                             <img
-                              src={drawerPnidImageUrl}
+                              src={drawerPnidImageSrc ?? ''}
                               alt={`P&ID ${detail.pnid_id}`}
                               className={styles.drawerPnidPreviewZoomed}
                             />
@@ -1628,7 +1630,7 @@ export function ProjectAnalysis() {
                           </div>
                         ) : (
                           <div className={styles.drawerPnidCanvas} style={fullLayerStyle}>
-                            <img src={drawerPnidImageUrl} alt={`P&ID ${detail.pnid_id}`} className={styles.drawerPnidPreview} />
+                            <img src={drawerPnidImageSrc ?? ''} alt={`P&ID ${detail.pnid_id}`} className={styles.drawerPnidPreview} />
                             {drawerBoundingBox && (
                               <div
                                 className={styles.drawerPnidHighlight}
@@ -1818,7 +1820,7 @@ export function ProjectAnalysis() {
                 <div className={styles.fullscreenPreviewFrame}>
                   <div className={styles.drawerPnidCanvas} style={zoomedLayerStyle}>
                     <img
-                      src={drawerPnidImageUrl}
+                      src={drawerPnidImageSrc ?? ''}
                       alt={`P&ID ${detail.pnid_id}`}
                       className={styles.fullscreenZoomed}
                     />
@@ -1839,7 +1841,7 @@ export function ProjectAnalysis() {
               ) : (
                 <div className={styles.fullscreenPreviewFrame}>
                   <div className={styles.drawerPnidCanvas} style={fullLayerStyle}>
-                    <img src={drawerPnidImageUrl} alt={`P&ID ${detail.pnid_id}`} className={styles.fullscreenImage} />
+                    <img src={drawerPnidImageSrc ?? ''} alt={`P&ID ${detail.pnid_id}`} className={styles.fullscreenImage} />
                     {drawerBoundingBox && (
                       <div
                         className={styles.drawerPnidHighlight}

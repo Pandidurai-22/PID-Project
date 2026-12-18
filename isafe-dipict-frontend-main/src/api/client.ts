@@ -67,6 +67,9 @@ export async function request<T>(path: string, config: RequestConfig = {}): Prom
   const headers: Record<string, string> = {
     ...customHeaders,
   }
+  if (env.apiBaseUrl.includes('ngrok')) {
+    headers['ngrok-skip-browser-warning'] = 'true'
+  }
   let reqBody: string | undefined
   if (body !== undefined && body !== null && !(body instanceof FormData)) {
     headers['Content-Type'] = 'application/json'
@@ -129,7 +132,7 @@ export async function postMultipart<T>(path: string, formData: FormData): Promis
     res = await fetch(url, {
       method: 'POST',
       body: formData,
-      headers: {},
+      headers: env.apiBaseUrl.includes('ngrok') ? { 'ngrok-skip-browser-warning': 'true' } : {},
     })
   } catch (e) {
     throw toApiError(e, url)
