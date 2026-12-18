@@ -25,7 +25,10 @@ export function ProjectNewViewLayout() {
   }, [panel, pidMode])
 
   return (
-    <div className="relative h-screen overflow-hidden" style={{ ['--content-gutter' as any]: '0px' }}>
+    <div
+      className="relative h-screen overflow-hidden bg-[#f4f2ee] text-[#1c1412]"
+      style={{ ['--content-gutter' as any]: '0px' }}
+    >
       <ProjectNewViewSidebar
         projectId={projectId}
         collapsed={sidebarCollapsed}

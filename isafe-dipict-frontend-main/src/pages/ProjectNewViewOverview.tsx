@@ -133,26 +133,26 @@ export function ProjectNewViewOverview() {
   }, [projectId, hasProcessingPnids, refetch])
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="w-full max-w-none px-10 py-12 min-h-full flex flex-col">
+    <div className="h-full overflow-y-auto bg-[#f4f2ee] text-[#1c1412]">
+      <div className="w-full max-w-none px-10 py-8 min-h-full flex flex-col">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="min-w-0 flex-1">
-            <nav className="flex items-center gap-2 text-gray-500 text-[9px] font-bold uppercase tracking-[0.2em] mb-4">
+            <nav className="flex items-center gap-2 text-[#5c534c] text-[9px] font-bold uppercase tracking-[0.2em] mb-4">
               <span>Home</span>
               <span className="material-symbols-outlined text-[10px]" aria-hidden>
                 chevron_right
               </span>
-              <span className="text-gray-400">P&amp;ID Repository</span>
+              <span className="text-[#5c534c]">P&amp;ID Repository</span>
             </nav>
             <div className="flex flex-wrap items-baseline gap-2 mb-2">
-              <h1 className="text-3xl font-headline font-extrabold tracking-tight text-white m-0">P&amp;ID Repository</h1>
+              <h1 className="text-3xl font-headline font-extrabold tracking-tight text-[#1c1412] m-0">P&amp;ID Repository</h1>
               <PidWorkspaceMicroHelp
-                buttonClassName="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-gray-600 opacity-[0.35] hover:opacity-[0.75] hover:text-gray-500 hover:bg-white/[0.04] transition-all cursor-help p-0 border-0 bg-transparent translate-y-0.5"
+                buttonClassName="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[#5c534c] opacity-[0.35] hover:opacity-[0.75] hover:text-[#5c534c] hover:bg-white/[0.04] transition-all cursor-help p-0 border-0 bg-transparent translate-y-0.5"
                 ariaLabel="About this repository table and the P&ID sidebar"
               />
             </div>
-            <p className="text-gray-500 max-w-lg text-xs leading-relaxed">
+            <p className="text-[#5c534c] max-w-lg text-xs leading-relaxed">
               Systematic repository for instrumentation and piping schematics with integrated analysis tools.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function ProjectNewViewOverview() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              className="flex items-center gap-2 px-4 py-2 rounded border border-outline-variant/30 text-gray-300 text-[10px] font-bold uppercase tracking-wider hover:bg-white/5 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-4 py-2 rounded border border-outline-variant/30 text-[#4a403c] text-[10px] font-bold uppercase tracking-wider hover:bg-white/5 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               onClick={() => {
                 void refetch()
               }}
@@ -175,7 +175,7 @@ export function ProjectNewViewOverview() {
             </button>
             <button
               type="button"
-              className="flex items-center gap-2 px-5 py-2 rounded bg-primary text-surface font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all"
+              className="flex items-center gap-2 px-5 py-2 bg-[#9b1c1c] text-white font-bold text-sm hover:bg-[#7f1515]"
               onClick={() => setUploadOpen(true)}
               disabled={!projectId}
             >
@@ -186,7 +186,7 @@ export function ProjectNewViewOverview() {
             </button>
             <button
               type="button"
-              className="p-2 rounded border border-outline-variant/30 text-gray-400 hover:bg-white/5 transition-all"
+              className="p-2 rounded border border-outline-variant/30 text-[#5c534c] hover:bg-white/5 transition-all"
               onClick={(e) => e.preventDefault()}
               aria-label="Filter"
               title="Filter"
@@ -199,11 +199,11 @@ export function ProjectNewViewOverview() {
         </div>
 
         {/* Table Container */}
-        <div className="@container bg-surface-container-low rounded-lg border border-outline-variant/15 overflow-hidden shadow-2xl flex-1 min-h-0 flex flex-col">
+        <div className="@container bg-white border border-[#e7e2db] overflow-hidden flex-1 min-h-0 flex flex-col">
           <div className="flex-1 min-h-0 overflow-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-surface-container text-[10px] font-bold uppercase tracking-widest text-gray-500 border-b border-outline-variant/15">
+                <tr className="bg-[#f7f5f2] text-[12px] font-bold text-[#5c534c] border-b border-[#e7e2db]">
                   <th className="px-8 py-4">P&amp;ID</th>
                   <th className="px-4 py-4">Tags</th>
                   <th className="px-4 py-4 text-center">Status</th>
@@ -214,7 +214,7 @@ export function ProjectNewViewOverview() {
               <tbody className="divide-y divide-outline-variant/5">
                 {pnids.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-8 py-10 text-on-surface-variant text-sm">
+                    <td colSpan={5} className="px-8 py-10 text-[#5c534c] text-sm">
                       No P&IDs found.
                     </td>
                   </tr>
@@ -226,12 +226,12 @@ export function ProjectNewViewOverview() {
                       Boolean(pnid.sourceFilename) && pnid.name !== pnid.sourceFilename.trim()
                     return (
                       <Fragment key={pnid.id}>
-                      <tr className="hover:bg-white/[0.02] transition-colors group">
+                      <tr className="hover:bg-[#faf8f6] transition-colors group">
                         <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
                             <button
                               type="button"
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-outline-variant/20 text-gray-400 hover:text-primary hover:border-primary/40 transition-colors"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-outline-variant/20 text-[#5c534c] hover:text-primary hover:border-primary/40 transition-colors"
                               aria-expanded={isExpanded}
                               aria-label={isExpanded ? 'Hide details' : 'Show tags, description, and comment'}
                               onClick={() => togglePnidExpanded(pnid.id)}
@@ -247,9 +247,9 @@ export function ProjectNewViewOverview() {
                               description
                             </span>
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-gray-200 uppercase tracking-wide truncate">{pnid.name}</p>
+                              <p className="text-xs font-semibold text-[#1c1412] uppercase tracking-wide truncate">{pnid.name}</p>
                               {showFileCaption ? (
-                                <p className="text-[10px] text-gray-500 mt-0.5 truncate" title={pnid.sourceFilename}>
+                                <p className="text-[10px] text-[#5c534c] mt-0.5 truncate" title={pnid.sourceFilename}>
                                   File: {pnid.sourceFilename}
                                 </p>
                               ) : null}
@@ -262,14 +262,14 @@ export function ProjectNewViewOverview() {
                               {pnid.tags.map((tag, i) => (
                                 <span
                                   key={`${pnid.id}-col-tag-${i}-${tag}`}
-                                  className="inline-flex items-center rounded-full border border-outline-variant/25 bg-white/5 px-2 py-0.5 text-[9px] font-medium text-gray-300"
+                                  className="inline-flex items-center rounded-full border border-outline-variant/25 bg-white/5 px-2 py-0.5 text-[9px] font-medium text-[#4a403c]"
                                 >
                                   {tag}
                                 </span>
                               ))}
                             </div>
                           ) : (
-                            <span className="text-[10px] text-gray-500">—</span>
+                            <span className="text-[10px] text-[#5c534c]">—</span>
                           )}
                         </td>
                         <td className="px-4 py-5">
@@ -284,7 +284,7 @@ export function ProjectNewViewOverview() {
                                 ? 'text-orange-400 border-orange-400/30 bg-orange-400/10'
                                 : isFailed
                                   ? 'text-red-400 border-red-400/30 bg-red-400/10'
-                                : 'text-on-surface-variant border-white/5 bg-white/5'
+                                : 'text-[#5c534c] border-[#e7e2db] bg-[#f7f5f2]'
                             return (
                           <div
                             className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[9px] font-bold uppercase tracking-widest ${statusTone}`}
@@ -297,14 +297,14 @@ export function ProjectNewViewOverview() {
                             )
                           })()}
                         </td>
-                        <td className="px-4 py-5 text-center text-[10px] text-gray-300">
+                        <td className="px-4 py-5 text-center text-[10px] text-[#4a403c]">
                           {pnid.verificationStatus?.trim() ? pnid.verificationStatus : '—'}
                         </td>
                         <td className="px-8 py-5 text-right">
                           <div className="flex items-center justify-end gap-3">
                             <Link
                               to={`/project/new-view/${projectId}/pid/${pnid.id}`}
-                              className="inline-flex shrink-0 items-center gap-[clamp(0.375rem,0.2rem+0.5cqw,0.5rem)] whitespace-nowrap rounded-lg border border-primary/35 bg-primary/8 px-[clamp(0.75rem,0.35rem+2cqw,1.25rem)] py-[clamp(0.375rem,0.2rem+0.9cqw,0.625rem)] text-[clamp(0.8125rem,0.65rem+0.55cqw,1rem)] font-bold text-primary/90 shadow-[0_0_18px_-6px_rgba(174,198,255,0.2)] transition-all duration-200 hover:border-primary/70 hover:bg-primary hover:text-on-primary hover:shadow-[0_0_22px_-4px_rgba(174,198,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
+                              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#c4b8b0] bg-white px-3 py-2 text-sm font-bold text-[#7f1515] hover:border-[#9b1c1c] hover:bg-[#9b1c1c] hover:text-white"
                             >
                               <span
                                 className="material-symbols-outlined leading-none text-[clamp(1.125rem,0.85rem+0.9cqw,1.375rem)]"
@@ -317,7 +317,7 @@ export function ProjectNewViewOverview() {
                             <div className="relative" ref={openMenuRowId === pnid.id ? menuRef : undefined}>
                               <button
                                 type="button"
-                                className="text-outline hover:text-white transition-colors"
+                                className="text-[#5c534c] hover:text-[#7f1515] transition-colors"
                                 aria-label="Row options"
                                 aria-expanded={openMenuRowId === pnid.id}
                                 aria-haspopup="true"
@@ -335,41 +335,41 @@ export function ProjectNewViewOverview() {
                         </td>
                       </tr>
                       {isExpanded ? (
-                        <tr className="bg-white/[0.03] border-t border-outline-variant/10">
+                        <tr className="bg-[#faf8f6] border-t border-[#e7e2db]">
                           <td colSpan={5} className="px-8 py-4">
                             <div className="grid gap-4 sm:grid-cols-1 max-w-3xl">
                               <div>
-                                <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">Tags</p>
+                                <p className="text-[9px] font-bold uppercase tracking-widest text-[#5c534c] mb-2">Tags</p>
                                 {pnid.tags.length > 0 ? (
                                   <div className="flex flex-wrap gap-1.5">
                                     {pnid.tags.map((tag, i) => (
                                       <span
                                         key={`${pnid.id}-tag-${i}-${tag}`}
-                                        className="inline-flex items-center rounded-full border border-outline-variant/20 bg-surface-container/80 px-2.5 py-0.5 text-[10px] font-medium text-gray-300"
+                                        className="inline-flex items-center rounded-full border border-[#e7e2db] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#4a403c]"
                                       >
                                         {tag}
                                       </span>
                                     ))}
                                   </div>
                                 ) : (
-                                  <p className="text-[11px] text-gray-500">—</p>
+                                  <p className="text-[11px] text-[#5c534c]">—</p>
                                 )}
                               </div>
                               <div>
-                                <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">Description</p>
-                                <p className="text-[11px] text-gray-300 whitespace-pre-wrap break-words">
+                                <p className="text-[9px] font-bold uppercase tracking-widest text-[#5c534c] mb-2">Description</p>
+                                <p className="text-[11px] text-[#4a403c] whitespace-pre-wrap break-words">
                                   {pnid.description?.trim() ? pnid.description : '—'}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">Comment</p>
-                                <p className="text-[11px] text-gray-300 whitespace-pre-wrap break-words">
+                                <p className="text-[9px] font-bold uppercase tracking-widest text-[#5c534c] mb-2">Comment</p>
+                                <p className="text-[11px] text-[#4a403c] whitespace-pre-wrap break-words">
                                   {pnid.comment?.trim() ? pnid.comment : '—'}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">Verification status</p>
-                                <p className="text-[11px] text-gray-300 whitespace-pre-wrap break-words">
+                                <p className="text-[9px] font-bold uppercase tracking-widest text-[#5c534c] mb-2">Verification status</p>
+                                <p className="text-[11px] text-[#4a403c] whitespace-pre-wrap break-words">
                                   {pnid.verificationStatus?.trim() ? pnid.verificationStatus : '—'}
                                 </p>
                               </div>
@@ -386,8 +386,8 @@ export function ProjectNewViewOverview() {
           </div>
 
           {/* Table Footer */}
-          <div className="px-8 py-4 bg-surface-container border-t border-outline-variant/10 flex items-center justify-between">
-            <span className="text-[9px] font-bold text-gray-500 uppercase tracking-[0.2em]">{total} entities</span>
+          <div className="px-8 py-4 bg-[#f7f5f2] border-t border-[#e7e2db] flex items-center justify-between">
+            <span className="text-[9px] font-bold text-[#5c534c] uppercase tracking-[0.2em]">{total} entities</span>
           </div>
         </div>
       </div>
@@ -401,7 +401,7 @@ export function ProjectNewViewOverview() {
         return createPortal(
           <div
             ref={menuPopupRef}
-            className="min-w-[120px] bg-surface-container-highest/90 backdrop-blur-md border border-outline-variant/15 rounded-lg shadow-2xl p-2 flex flex-col gap-1"
+            className="min-w-[140px] bg-white border border-[#e7e2db] shadow-lg p-1.5 flex flex-col"
             role="menu"
             style={{
               position: 'fixed',
@@ -412,7 +412,7 @@ export function ProjectNewViewOverview() {
           >
             <button
               type="button"
-              className="w-full px-3 py-2 text-left text-[11px] font-bold text-outline rounded hover:bg-surface-container-highest/30 transition-colors"
+              className="w-full px-3 py-2 text-left text-sm font-bold text-[#1c1412] hover:bg-[#f6e4e2] hover:text-[#7f1515]"
               role="menuitem"
               onClick={() => {
                 setEditRow(openRow)
@@ -424,7 +424,7 @@ export function ProjectNewViewOverview() {
             {isRetryable && (
               <button
                 type="button"
-                className="w-full px-3 py-2 text-left text-[11px] font-bold text-outline rounded hover:bg-surface-container-highest/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-3 py-2 text-left text-sm font-bold text-[#1c1412] hover:bg-[#f6e4e2] hover:text-[#7f1515] disabled:opacity-50 disabled:cursor-not-allowed"
                 role="menuitem"
                 disabled={retryFailedRun.isPending}
                 onClick={() => {
@@ -437,7 +437,7 @@ export function ProjectNewViewOverview() {
             )}
             <button
               type="button"
-              className="w-full px-3 py-2 text-left text-[11px] font-bold text-outline rounded hover:bg-surface-container-highest/30 transition-colors"
+              className="w-full px-3 py-2 text-left text-sm font-bold text-[#1c1412] hover:bg-[#f6e4e2] hover:text-[#7f1515]"
               role="menuitem"
               onClick={() => {
                 setDeleteConfirmRow(openRow)
@@ -478,34 +478,34 @@ export function ProjectNewViewOverview() {
           onClick={() => setDeleteConfirmRow(null)}
         >
           <div
-            className="bg-surface-container-highest rounded-xl border border-outline-variant/15 shadow-2xl w-full max-w-[420px]"
+            className="bg-white border border-[#e7e2db] border-t-[3px] border-t-[#9b1c1c] shadow-xl w-full max-w-[420px] text-[#1c1412]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-4 border-b border-outline-variant/15 flex justify-between items-center">
-              <h2 className="font-headline font-bold text-on-surface">Delete P&amp;ID?</h2>
+              <h2 className="font-headline font-bold text-[#1c1412]">Delete P&amp;ID?</h2>
               <button
                 type="button"
-                className="text-on-surface-variant hover:text-white text-2xl leading-none"
+                className="text-on-surface-variant hover:text-[#7f1515] text-2xl leading-none"
                 onClick={() => setDeleteConfirmRow(null)}
                 aria-label="Close"
               >
                 ×
               </button>
             </div>
-            <div className="px-6 py-4 text-on-surface-variant text-sm">
+            <div className="px-6 py-4 text-[#4a403c] text-sm">
               &quot;{deleteConfirmRow.name}&quot; will be permanently deleted.
             </div>
             <div className="px-6 py-4 flex justify-end gap-3 border-t border-outline-variant/15">
               <button
                 type="button"
-                className="px-4 py-2 rounded border border-outline-variant/15 text-on-surface-variant hover:bg-surface-container-highest/50"
+                className="px-4 py-2 border border-[#c4b8b0] text-[#4a403c] hover:bg-[#f7f5f2]"
                 onClick={() => setDeleteConfirmRow(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="px-4 py-2 rounded bg-error text-on-surface hover:brightness-110"
+                className="px-4 py-2 bg-[#9b1c1c] text-white hover:bg-[#7f1515]"
                 onClick={async () => {
                   try {
                     await deletePnid.mutateAsync(deleteConfirmRow.id)

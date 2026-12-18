@@ -90,7 +90,7 @@ export function PidWorkspaceMicroHelp({
               ref={panelRef}
               role="dialog"
               aria-label="P&ID help"
-              className="rounded-lg border border-white/[0.09] bg-[#252932] p-3 shadow-2xl text-[10px] leading-snug text-[#b4bcc8]"
+              className="border border-[#e7e2db] bg-white p-3 shadow-lg text-[11px] leading-snug text-[#1c1412]"
               style={{
                 position: 'fixed',
                 top: box.top,
@@ -103,8 +103,8 @@ export function PidWorkspaceMicroHelp({
             >
               {PID_WORKSPACE_HELP_SECTIONS.map((sec) => (
                 <div key={sec.title} className="mb-3 last:mb-0">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">{sec.title}</p>
-                  <ul className="list-disc space-y-1 pl-3.5 m-0 text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#7f1515] mb-1.5">{sec.title}</p>
+                  <ul className="list-disc space-y-1 pl-3.5 m-0 text-[#4a403c]">
                     {sec.bullets.map((b, i) => (
                       <li key={`${sec.title}-${i}`}>{b}</li>
                     ))}

@@ -5,8 +5,8 @@
   height: calc(100vh - 64px);
   width: 256px; /* w-64 */
   z-index: 40;
-  background: #1d2027;
-  border-right: 1px solid rgba(255, 255, 255, 0.08); /* outline-variant/15 */
+  background: #ffffff;
+  border-right: 1px solid #e7e2db;
   padding: 16px 0;
   display: flex;
   flex-direction: column;
@@ -33,9 +33,9 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: transparent;
-  color: rgba(179, 189, 204, 0.9);
+  border: 1px solid #e7e2db;
+  background: #ffffff;
+  color: #5c534c;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -44,16 +44,17 @@
 }
 
 .sidebarToggle:hover {
-  background: rgba(50, 53, 60, 0.45);
-  color: var(--color-text-primary);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: #f7f5f2;
+  color: #7f1515;
+  border-color: #d9d3cb;
 }
 
 .projectIcon {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(93, 142, 239, 0.2);
+  background: #f6e4e2;
+  color: #7f1515;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,13 +75,13 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #aec6ff;
+  color: #7f1515;
 }
 
 .projectSubtitle {
   margin: 4px 0 0;
   font-size: 10px;
-  color: #b4bcc8;
+  color: #5c534c;
 }
 
 .nav {
@@ -170,26 +171,26 @@
   box-sizing: border-box;
   cursor: pointer;
   transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
-  color: var(--color-text-secondary);
+  color: #4a403c;
 }
 
 .sectionButton:hover {
-  background: rgba(50, 53, 60, 0.45);
-  border-color: rgba(255, 255, 255, 0.06);
-  color: var(--color-text-primary);
+  background: #f7f5f2;
+  border-color: #e7e2db;
+  color: #7f1515;
 }
 
 .sectionButtonOpen {
-  background: rgba(50, 53, 60, 0.3);
+  background: #f7f5f2;
   border-color: transparent;
-  color: #aec6ff;
+  color: #7f1515;
 }
 
 .sectionButtonActive {
-  background: rgba(174, 198, 255, 0.05); /* primary/5 */
-  border-right: 2px solid #aec6ff;
+  background: #f6e4e2;
+  border-right: 2px solid #9b1c1c;
   border-color: transparent;
-  color: #aec6ff;
+  color: #7f1515;
   padding-right: calc(var(--space-12) - 2px); /* compensate for 2px border */
 }
 
@@ -225,7 +226,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(179, 189, 204, 0.85);
+  color: #4a403c;
 }
 
 .iconButton {
@@ -266,18 +267,18 @@
   padding: 6px 12px;
   border-radius: 10px;
   font-size: 10px;
-  color: var(--color-text-tertiary);
+  color: #5c534c;
   text-decoration: none;
   transition: background var(--motion-fast), color var(--motion-fast);
 }
 
 .nestedLink:hover {
-  color: var(--color-primary);
-  background: rgba(174, 198, 255, 0.07);
+  color: #7f1515;
+  background: #f6e4e2;
 }
 
 .nestedLinkActive {
-  color: #aec6ff;
+  color: #7f1515;
   background: rgba(174, 198, 255, 0.06);
 }
 
@@ -302,19 +303,19 @@
   background: transparent;
   cursor: pointer;
   transition: background var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
-  color: rgba(195, 198, 212, 1);
+  color: #1c1412;
 }
 
 .pidRow:hover {
-  background: rgba(50, 53, 60, 0.4);
-  border-color: rgba(255, 255, 255, 0.06);
-  color: var(--color-text-primary);
+  background: #f7f5f2;
+  border-color: #e7e2db;
+  color: #7f1515;
 }
 
 .pidRowActive {
-  background: rgba(50, 53, 60, 0.6);
-  border-color: rgba(174, 198, 255, 0.35);
-  color: #aec6ff;
+  background: #f6e4e2;
+  border-color: #e7c4c0;
+  color: #7f1515;
 }
 
 .pidRowIcon {

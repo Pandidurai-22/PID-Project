@@ -1,0 +1,49 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #1c1412;
+  text-decoration: none;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: 50%;
+  background: #f7f5f2;
+  box-shadow: 0 0 0 1px #e4ddd4;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.sub {
+  margin-top: 2px;
+  font-family: "Noto Sans", "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5c534c;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .sub {
+    display: none;
+  }
+}

@@ -1,220 +1,263 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useProjectsList } from '../api/hooks/useProjects'
+import type { ProjectRow } from '../api/mappers/projects'
 import type { Project } from '../api/types/projects'
+import { useAuth } from '../context/AuthContext'
+import styles from './Home.module.css'
 
 function formatRelative(dateStr: string): string {
-  try {
-    const d = new Date(dateStr)
-    if (Number.isNaN(d.getTime())) return '—'
-    const now = new Date()
-    const diffMs = now.getTime() - d.getTime()
-    const diffDays = Math.floor(diffMs / (24 * 60 * 60 * 1000))
-    if (diffDays === 0) return 'Today'
-    if (diffDays === 1) return 'Yesterday'
-    if (diffDays < 7) return `${diffDays} days ago`
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-  } catch {
-    return '—'
-  }
+  const date = new Date(dateStr)
+  if (Number.isNaN(date.getTime())) return '—'
+  const days = Math.floor((Date.now() - date.getTime()) / (24 * 60 * 60 * 1000))
+  if (days <= 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  if (days < 7) return `${days} days ago`
+  if (days < 30) return `${Math.floor(days / 7)} weeks ago`
+  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 export function Home() {
-  const navigate = useNavigate()
-  const { projects, isLoading, isError } = useProjectsList()
-  const recentProjects: Project[] = [...(projects ?? [])]
-    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-    .slice(0, 4)
-  const projectCount = projects?.length ?? 0
+  const { user } = useAuth()
+  const { projects, rows, isLoading, isError } = useProjectsList()
+  const [meterOn, setMeterOn] = useState(false)
+
+  const ordered = useMemo(() => {
+    const rowById = new Map(rows.map((row) => [row.id, row]))
+    return [...(projects ?? [])]
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+      .map((project) => ({
+        project,
+        row: rowById.get(project.id),
+        when: formatRelative(project.updatedAt),
+      }))
+      .filter((item): item is { project: Project; row: ProjectRow; when: string } => Boolean(item.row))
+  }, [projects, rows])
+
+  const latest = ordered[0]
+  const recent = ordered.slice(1, 7)
+  const waitingAll = ordered.filter((item) => item.row.pidCount === 0)
+  const waiting = waitingAll.slice(0, 4)
+  const busiest = [...ordered].sort((a, b) => b.row.pidCount - a.row.pidCount).slice(0, 5)
+  const busiestMax = Math.max(1, ...busiest.map((item) => item.row.pidCount))
+  const projectCount = rows.length
+  const drawingCount = rows.reduce((sum, row) => sum + row.pidCount, 0)
+  const withDrawings = rows.filter((row) => row.pidCount > 0).length
+  const covered = projectCount === 0 ? 0 : Math.round((withDrawings / projectCount) * 100)
+
+  useEffect(() => {
+    if (isLoading || projectCount === 0) return
+    const frame = requestAnimationFrame(() => setMeterOn(true))
+    return () => cancelAnimationFrame(frame)
+  }, [isLoading, projectCount])
 
   return (
-    <main className="w-full min-h-[calc(100vh-64px)] pt-24 pb-0 px-6 flex flex-col">
-      {/* Hero Section */}
-      <section className="mb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h1 className="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-2">Welcome</h1>
-            <p className="text-on-surface-variant text-lg max-w-xl">
-              {isLoading
-                ? 'Loading…'
-                : `You have ${projectCount} project${projectCount !== 1 ? 's' : ''}. Go to projects to manage and upload P&IDs.`}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              className="px-6 py-2.5 rounded-lg border border-primary/20 text-primary font-semibold hover:bg-primary/5 transition-all active:scale-95"
-              onClick={() => navigate('/projects')}
-            >
-              Create project
-            </button>
-            <button
-              type="button"
-              className="px-6 py-2.5 rounded-lg bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/10"
-              onClick={() => navigate('/projects')}
-            >
-              View projects
-            </button>
-          </div>
+    <main className={styles.page}>
+      <header className={styles.head}>
+        <div>
+          <p className={styles.kicker}>Department of Chemical Engineering</p>
+          <h1 className={styles.title}>Dashboard</h1>
+          <p className={styles.lead}>
+            {isLoading
+              ? 'Loading projects…'
+              : isError
+                ? 'Projects could not be loaded.'
+                : projectCount === 0
+                  ? `${user?.name ?? 'Signed in'}. Create a project, then upload its P&IDs.`
+                  : `${user?.name ?? 'Signed in'}. Continue the latest project, or finish one that still needs a drawing.`}
+          </p>
         </div>
-      </section>
+        <Link className={styles.secondary} to="/projects?create=1">
+          New project
+        </Link>
+      </header>
 
-      {/* Bento Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* Recent Activity Card */}
-        <div className="md:col-span-7 bg-surface-container-low rounded-xl overflow-hidden shadow-2xl border border-outline-variant/5">
-          <div className="p-6 pb-0">
-            <h2 className="font-headline text-sm font-bold uppercase tracking-widest text-primary mb-6 flex items-center gap-2">
-              <span className="material-symbols-outlined text-sm" data-icon="history">
-                history
-              </span>
-              Recent Activity
-            </h2>
-          </div>
-          <div className="flex flex-col">
-            <div className="grid grid-cols-12 px-6 py-3 bg-surface-container-lowest/50 text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">
-              <div className="col-span-7">Project Name</div>
-              <div className="col-span-5 text-right">Last Updated</div>
-            </div>
-
+      <div className={styles.board}>
+        <div className={styles.mainCol}>
+          <section className={styles.continueCard} aria-labelledby="continue-work">
             {isLoading ? (
-              [0, 1, 2, 3].map((idx) => {
-                const isLast = idx === 3
-                const icon = idx === 1 ? 'folder' : idx === 2 ? 'inventory' : 'description'
-                const bg =
-                  idx === 1
-                    ? 'bg-tertiary/20'
-                    : idx === 2
-                      ? 'bg-outline-variant/20'
-                      : 'bg-primary-container/20'
-                return (
-                  <div
-                    key={idx}
-                    className={`grid grid-cols-12 px-6 py-5 hover:bg-surface-container-high/40 transition-colors group cursor-pointer ${
-                      !isLast ? 'border-b border-outline-variant/5' : ''
-                    }`}
-                  >
-                    <div className="col-span-7 flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded ${bg} flex items-center justify-center text-primary`}>
-                        <span className="material-symbols-outlined text-lg" data-icon={icon}>
-                          {icon}
-                        </span>
-                      </div>
-                      <span className="text-on-surface font-medium">Loading…</span>
-                    </div>
-                    <div className="col-span-5 text-right flex flex-col justify-center">
-                      <span className="text-on-surface-variant text-sm">—</span>
-                    </div>
+              <h2 id="continue-work" className={styles.continueName}>
+                Loading projects…
+              </h2>
+            ) : latest ? (
+              <>
+                <p className={styles.kicker} id="continue-work">
+                  Continue
+                </p>
+                <h2 className={styles.continueName}>{latest.row.name}</h2>
+                <p className={styles.continueMeta}>
+                  {latest.row.pidCount} P&amp;ID{latest.row.pidCount === 1 ? '' : 's'} · {latest.when}
+                  {latest.row.status ? ` · ${latest.row.status}` : ''}
+                </p>
+                <div className={styles.meterBlock}>
+                  <div className={styles.meterTrack} aria-hidden>
+                    <span className={styles.meterFill} style={{ width: meterOn ? `${covered}%` : '0%' }} />
                   </div>
-                )
-              })
+                  <p className={styles.meterLabel}>
+                    {withDrawings} of {projectCount} projects have drawings · {drawingCount} P&amp;IDs
+                  </p>
+                </div>
+                <Link className={styles.primary} to={`/project/new-view/${latest.project.id}`}>
+                  Open project
+                  <span className="material-symbols-outlined" aria-hidden>
+                    arrow_forward
+                  </span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <p className={styles.kicker} id="continue-work">
+                  Start
+                </p>
+                <h2 className={styles.continueName}>No projects yet</h2>
+                <p className={styles.continueMeta}>Create the first project, then upload its drawings.</p>
+                <Link className={styles.primary} to="/projects?create=1">
+                  New project
+                </Link>
+              </>
+            )}
+          </section>
+
+          <section className={styles.panel} aria-labelledby="recent-projects">
+            <div className={styles.panelHead}>
+              <h2 id="recent-projects" className={styles.panelTitle}>
+                Recent
+              </h2>
+              <Link className={styles.panelLink} to="/projects">
+                All projects
+              </Link>
+            </div>
+            {isLoading ? (
+              <p className={styles.empty}>Loading projects…</p>
             ) : isError ? (
-              <div className="px-6 py-8 text-on-surface-variant text-sm">Could not load recent activity.</div>
-            ) : recentProjects.length > 0 ? (
-              recentProjects.map((project, idx) => {
-                const isLast = idx === recentProjects.length - 1
-                const icon = idx === 1 ? 'folder' : idx === 2 ? 'inventory' : 'description'
-                const bg =
-                  idx === 1
-                    ? 'bg-tertiary/20'
-                    : idx === 2
-                      ? 'bg-outline-variant/20'
-                      : 'bg-primary-container/20'
-                return (
+              <p className={styles.empty}>Could not load projects.</p>
+            ) : recent.length === 0 ? (
+              <p className={styles.empty}>{latest ? 'This is the only project so far.' : 'No projects yet.'}</p>
+            ) : (
+              <div className={styles.rows}>
+                {recent.map(({ project, row, when }, index) => (
                   <Link
                     key={project.id}
+                    className={styles.row}
+                    style={{ animationDelay: `${80 + index * 45}ms` }}
                     to={`/project/new-view/${project.id}`}
-                    className={`grid grid-cols-12 px-6 py-5 hover:bg-surface-container-high/40 transition-colors group cursor-pointer ${
-                      !isLast ? 'border-b border-outline-variant/5' : ''
-                    }`}
                   >
-                    <div className="col-span-7 flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded ${bg} flex items-center justify-center text-primary`}>
-                        <span className="material-symbols-outlined text-lg" data-icon={icon}>
-                          {icon}
-                        </span>
-                      </div>
-                      <span className="text-on-surface font-medium">{project.name}</span>
-                    </div>
-                    <div className="col-span-5 text-right flex flex-col justify-center">
-                      <span className="text-on-surface-variant text-sm">{formatRelative(project.updatedAt)}</span>
-                    </div>
+                    <span className={styles.rowName}>{row.name}</span>
+                    <span className={styles.rowMeta}>
+                      {row.pidCount} P&amp;ID{row.pidCount === 1 ? '' : 's'}
+                    </span>
+                    <span className={styles.rowWhen}>{when}</span>
+                    <span className={`material-symbols-outlined ${styles.chevron}`} aria-hidden>
+                      chevron_right
+                    </span>
                   </Link>
-                )
-              })
-            ) : (
-              <div className="px-6 py-10 text-on-surface-variant text-sm">No projects yet.</div>
+                ))}
+              </div>
             )}
+          </section>
+        </div>
 
-            <div className="p-4 bg-surface-container-lowest/30 flex justify-center">
-              <button
-                type="button"
-                className="text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors"
-                onClick={() => navigate('/projects')}
+        <aside className={styles.charts}>
+          <section className={styles.chartCard} aria-labelledby="drawing-coverage">
+            <div className={styles.chartHead}>
+              <h2 id="drawing-coverage" className={styles.panelTitle}>
+                Drawing coverage
+              </h2>
+              <p className={styles.chartNote}>{drawingCount} P&amp;IDs</p>
+            </div>
+            <div className={styles.coverage}>
+              <div
+                className={styles.donut}
+                style={{ ['--covered' as string]: meterOn ? `${covered}%` : '0%' }}
+                role="img"
+                aria-label={`${covered} percent of projects have a drawing`}
               >
-                See All Activity
-              </button>
+                <div className={styles.donutHole}>
+                  <div>
+                    <div className={styles.donutValue}>{isLoading ? '—' : `${covered}%`}</div>
+                    <div className={styles.donutLabel}>with drawings</div>
+                  </div>
+                </div>
+              </div>
+              <dl className={styles.legend}>
+                <div>
+                  <dt>
+                    <span className={styles.swatch} aria-hidden />
+                    With drawings
+                  </dt>
+                  <dd>
+                    <strong>{isLoading ? '—' : withDrawings}</strong>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span className={`${styles.swatch} ${styles.swatchMuted}`} aria-hidden />
+                    Need a drawing
+                  </dt>
+                  <dd>
+                    <strong>{isLoading ? '—' : Math.max(0, projectCount - withDrawings)}</strong>
+                  </dd>
+                </div>
+              </dl>
             </div>
-          </div>
-        </div>
+          </section>
 
-        {/* About + Stats */}
-        <div className="md:col-span-5 flex flex-col gap-6">
-          <div className="bg-surface-container-low p-8 rounded-xl border border-outline-variant/5 shadow-2xl relative overflow-hidden group">
-            <div className="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
-              <span className="material-symbols-outlined text-9xl" data-icon="info">
-                info
-              </span>
+          <section className={`${styles.chartCard} ${styles.chartCardGrow}`} aria-labelledby="pid-chart">
+            <div className={styles.chartHead}>
+              <h2 id="pid-chart" className={styles.panelTitle}>
+                P&amp;IDs by project
+              </h2>
             </div>
-            <h2 className="font-headline text-sm font-bold uppercase tracking-widest text-primary mb-4">About ISAFE DEPICT</h2>
-            <p className="text-on-surface-variant leading-relaxed text-sm">
-              ISAFE DEPICT helps you manage P&amp;ID documents and projects. Create projects, upload P&amp;IDs, and open
-              them in the workspace to view and analyze drawings.
-            </p>
-            <div className="mt-8 flex gap-4">
-              <div className="flex-1 p-3 bg-surface-container rounded-lg">
-                <p className="text-[10px] uppercase font-bold text-on-surface-variant/50 tracking-tighter mb-1">Status</p>
-                <p className="text-xs font-bold text-tertiary flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_6px_rgba(255,185,96,0.6)]" />
-                  System Active
-                </p>
+            {isLoading ? (
+              <p className={styles.empty}>Loading projects…</p>
+            ) : busiest.length === 0 ? (
+              <p className={styles.empty}>Counts appear after the first project is created.</p>
+            ) : (
+              <div className={styles.bars}>
+                {busiest.map(({ project, row }) => (
+                  <Link key={project.id} className={styles.barRow} to={`/project/new-view/${project.id}`}>
+                    <span className={styles.barName}>{row.name}</span>
+                    <span className={styles.barCount}>{row.pidCount}</span>
+                    <span className={styles.barTrack}>
+                      <span
+                        className={styles.barFill}
+                        style={{ width: meterOn ? `${Math.round((row.pidCount / busiestMax) * 100)}%` : '0%' }}
+                      />
+                    </span>
+                  </Link>
+                ))}
               </div>
-              <div className="flex-1 p-3 bg-surface-container rounded-lg">
-                <p className="text-[10px] uppercase font-bold text-on-surface-variant/50 tracking-tighter mb-1">Version</p>
-                <p className="text-xs font-bold text-primary">v2.4.0-Stable</p>
-              </div>
+            )}
+          </section>
+
+          <section className={styles.side} aria-labelledby="needs-drawing">
+            <div className={styles.sideHead}>
+              <h2 id="needs-drawing" className={styles.panelTitle}>
+                Needs a drawing
+              </h2>
+              <p className={styles.sideCount}>{isLoading ? '—' : waitingAll.length}</p>
             </div>
-          </div>
-        </div>
+            {isLoading ? (
+              <p className={styles.empty}>Checking projects…</p>
+            ) : waiting.length === 0 ? (
+              <p className={styles.empty}>
+                {projectCount === 0
+                  ? 'New projects will show up here until a P&ID is uploaded.'
+                  : 'Every listed project has at least one drawing.'}
+              </p>
+            ) : (
+              <div className={styles.queue}>
+                {waiting.map(({ project, row }) => (
+                  <Link key={project.id} className={styles.queueItem} to={`/project/new-view/${project.id}`}>
+                    <span className={styles.queueName}>{row.name}</span>
+                    <span className={styles.queueAction}>Open</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        </aside>
       </div>
-
-      {/* Secondary Information / Help Links */}
-      <footer className="mt-auto pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="flex gap-6">
-          <a
-            className="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
-            href="#"
-            onClick={(e) => e.preventDefault()}
-          >
-            Documentation
-          </a>
-          <a
-            className="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
-            href="#"
-            onClick={(e) => e.preventDefault()}
-          >
-            Security Audit
-          </a>
-          <a
-            className="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors"
-            href="#"
-            onClick={(e) => e.preventDefault()}
-          >
-            Support
-          </a>
-        </div>
-        <p className="text-[10px] font-medium text-on-surface-variant/40 uppercase tracking-[0.2em]">© 2024 Precision Engineering Systems</p>
-      </footer>
     </main>
   )
 }

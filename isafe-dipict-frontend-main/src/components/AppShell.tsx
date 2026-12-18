@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Breadcrumbs } from './Breadcrumbs'
+import { InstituteBrand } from './InstituteBrand'
+import { useAuth } from '../context/AuthContext'
 import { useWorkspacePanel } from '../context/WorkspacePanelContext'
 import styles from './AppShell.module.css'
 
@@ -28,6 +30,8 @@ const isWorkspaceRoute = (path: string) => /^\/projects\/[^/]+\/pid\/[^/]+$/.tes
 const isProjectNewViewPidRoute = (path: string) =>
   /^\/project\/new-view\/[^/]+\/pid\/[^/]+$/.test(path)
 const isProjectAnalysisRoute = (path: string) => /^\/projects\/[^/]+\/analysis$/.test(path)
+const isDrawingOrCheckRoute = (path: string) =>
+  path.startsWith('/project/new-view/') || /^\/projects\/[^/]+\/(?:pid|analysis)(?:\/|$)/.test(path)
 
 function getProjectIdFromAnalysisPath(path: string): string | null {
   const m = path.match(/^\/projects\/([^/]+)\/analysis$/)
@@ -38,67 +42,64 @@ export function AppShell({ children }: AppShellProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const panel = useWorkspacePanel()
-  const isHomeRoute = location.pathname === '/'
+  const { user, logout } = useAuth()
+
+  useEffect(() => {
+    const on = isDrawingOrCheckRoute(location.pathname)
+    document.documentElement.classList.toggle('institute-work', on)
+    return () => document.documentElement.classList.remove('institute-work')
+  }, [location.pathname])
+  const isDashboardRoute = location.pathname === '/dashboard'
   const isProjectsRoute = location.pathname === '/projects' || location.pathname.startsWith('/projects/')
   const isProjectsListRoute = location.pathname === '/projects'
   const isProjectNewViewRoute = location.pathname.startsWith('/project/new-view/')
   const showNewViewSplitControls = isProjectNewViewPidRoute(location.pathname)
   const isWorkspace = isWorkspaceRoute(location.pathname)
-  const shellClass = isWorkspaceRoute(location.pathname)
-    ? `${styles.shell} ${styles.workspaceRoute}`
-    : styles.shell
+  const shellClass = [
+    styles.shell,
+    isWorkspaceRoute(location.pathname) ? styles.workspaceRoute : '',
+    isDashboardRoute || isProjectsListRoute ? styles.paperRoute : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
   const contentClass = isWorkspace ? `${styles.content} ${styles.workspaceContent}` : styles.content
 
   return (
     <div className={shellClass}>
-      <header className="fixed top-0 w-full z-50 bg-[#1d2027]/80 backdrop-blur-md border-b border-[#424752]/15 shadow-[0px_8px_16px_rgba(174,198,255,0.06)] flex justify-between items-center px-6 h-16 w-full">
-        <div className="flex items-center gap-4 sm:gap-8 min-w-0">
-          <Link
-            to="/"
-            className="text-xl font-bold tracking-tighter text-[#aec6ff] font-headline whitespace-nowrap max-w-[140px] overflow-hidden text-ellipsis sm:max-w-none"
-          >
-            ISAFE DEPICT
-          </Link>
-          <nav className="hidden md:flex items-center gap-6" aria-label="Main">
+      <header className={styles.instituteHeader}>
+        <div className={styles.tricolor} aria-hidden>
+          <span className={styles.saffron} />
+          <span className={styles.band} />
+          <span className={styles.green} />
+        </div>
+        <div className={styles.instituteBar}>
+          <InstituteBrand to="/dashboard" />
+          <nav className={styles.instituteNav} aria-label="Main">
             <Link
-              to="/"
-              className={
-                isHomeRoute
-                  ? "text-[#aec6ff] border-b-2 border-[#5b8def] pb-1 font-['Manrope'] tracking-tight text-sm transition-colors active:scale-95 duration-200"
-                  : "text-[#c3c6d4] hover:text-[#aec6ff] transition-colors font-['Manrope'] tracking-tight text-sm active:scale-95 duration-200"
-              }
+              to="/dashboard"
+              className={isDashboardRoute ? styles.instituteNavActive : styles.instituteNavLink}
+              aria-current={isDashboardRoute ? 'page' : undefined}
             >
               Dashboard
             </Link>
             <Link
-              className={
-                isProjectsRoute
-                  ? "text-[#aec6ff] border-b-2 border-[#5b8def] pb-1 font-['Manrope'] tracking-tight text-sm transition-colors active:scale-95 duration-200"
-                  : "text-[#c3c6d4] hover:text-[#aec6ff] transition-colors font-['Manrope'] tracking-tight text-sm active:scale-95 duration-200"
-              }
               to="/projects"
+              className={isProjectsRoute ? styles.instituteNavActive : styles.instituteNavLink}
+              aria-current={isProjectsRoute ? 'page' : undefined}
             >
               Projects
             </Link>
           </nav>
           {panel?.shellNavSubtitle ? (
-            <>
-              <span className="hidden md:inline-block w-px h-4 shrink-0 bg-[#424752]/45" aria-hidden />
-              <span
-                className="hidden md:inline-block font-['Manrope'] text-sm font-semibold text-[#aec6ff] tracking-tight truncate max-w-[min(320px,30vw)]"
-                title={panel.shellNavSubtitle}
-              >
-                {panel.shellNavSubtitle}
-              </span>
-            </>
+            <span className={styles.instituteContext} title={panel.shellNavSubtitle}>
+              {panel.shellNavSubtitle}
+            </span>
           ) : null}
-        </div>
 
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
+          <div className={styles.instituteTools}>
             {showNewViewSplitControls && panel ? (
               <div
-                className={`${styles.newViewPanelGroup} pr-1.5 mr-0.5 border-r border-[#424752]/30`}
+                className={styles.newViewPanelGroup}
                 role="group"
                 aria-label="Workspace panels: show or hide P&ID drawing and component table"
               >
@@ -159,44 +160,29 @@ export function AppShell({ children }: AppShellProps) {
                 </button>
               </div>
             ) : null}
-            <button type="button" className="p-2 text-[#c3c6d4] hover:bg-[#32353c]/50 rounded-full transition-all" aria-label="Help">
-              <span className="material-symbols-outlined" data-icon="help">
-                help
-              </span>
-            </button>
-            <button
-              type="button"
-              className="p-2 text-[#c3c6d4] hover:bg-[#32353c]/50 rounded-full transition-all relative"
-              aria-label="Notifications"
-            >
-              <span className="material-symbols-outlined" data-icon="notifications">
-                notifications
-              </span>
-              <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full shadow-[0_0_8px_rgba(255,180,171,0.5)]" />
-            </button>
-            <button type="button" className="p-2 text-[#c3c6d4] hover:bg-[#32353c]/50 rounded-full transition-all" aria-label="Settings">
-              <span className="material-symbols-outlined" data-icon="settings">
-                settings
-              </span>
-            </button>
-          </div>
-
-          <div className="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30" aria-label="User profile">
-            <img
-              className="w-full h-full object-cover"
-              data-alt="User profile headshot"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp8GniEQ8PXSXF8FZ5fpoWwUInYe9zUKLI7RONK8FUhPrF-1-g45mboHlaSJgeaLqfvPnvfMPckTrSbA5CcGYeHzUiUBLez0Jxxg6WT5agPzP1rG-W8EMukXXtONgc1WAOC_P25XIndbmGKdpyGFxOSn2gJbGo3Wy_1VexhHbaP3R5kxaOdhGl5pFCyIXwLq_tMX6Le3sAWZSZD_uWBMc32RWigLNkZtlBqKefx0AHyIk_gRnsp0OoYq4iJzc_wytANu7hJbGvgnde"
-            />
+            <div className={styles.account}>
+              <span className={styles.accountName}>{user?.name ?? 'Signed in'}</span>
+              <button
+                type="button"
+                className={styles.signOut}
+                onClick={() => {
+                  logout()
+                  navigate('/')
+                }}
+              >
+                Sign out
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       <div
         className={`${contentClass} ${
-          isHomeRoute || isProjectsListRoute || isProjectNewViewRoute ? styles.projectNewViewContent : ''
+          isDashboardRoute || isProjectsListRoute || isProjectNewViewRoute ? styles.projectNewViewContent : ''
         }`}
       >
-        {!isHomeRoute && !isProjectsListRoute && !isProjectNewViewRoute && (
+        {!isDashboardRoute && !isProjectsListRoute && !isProjectNewViewRoute && (
           <div className={styles.breadcrumbRow}>
             <Breadcrumbs />
             <div className={styles.breadcrumbActions}>

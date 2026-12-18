@@ -69,7 +69,7 @@ export function ProjectNewViewSidebar({
       <div className={styles.sidebarHeader}>
         <div className={styles.projectTitleRow}>
           <div className={styles.projectIcon} aria-hidden>
-            <span className="material-symbols-outlined text-on-primary-container text-lg">factory</span>
+            <span className="material-symbols-outlined text-lg">factory</span>
           </div>
           <div className={styles.projectText}>
             <h2 className={styles.projectName}>{project?.name ?? 'Project'}</h2>
@@ -230,13 +230,13 @@ export function ProjectNewViewSidebar({
 
         {/* Support/Docs */}
         {!collapsed && <div className={styles.footerLinks}>
-          <div className="flex items-center gap-3 py-1.5 px-3 text-gray-500 hover:text-white transition-all cursor-pointer">
+          <div className="flex items-center gap-3 py-1.5 px-3 text-[#5c534c] hover:text-[#7f1515] transition-colors cursor-pointer">
             <span className="material-symbols-outlined text-sm" aria-hidden>
               help
             </span>
             <span className="font-medium text-[11px] uppercase tracking-wider">Support</span>
           </div>
-          <div className="flex items-center gap-3 py-1.5 px-3 text-gray-500 hover:text-white transition-all cursor-pointer">
+          <div className="flex items-center gap-3 py-1.5 px-3 text-[#5c534c] hover:text-[#7f1515] transition-colors cursor-pointer">
             <span className="material-symbols-outlined text-sm" aria-hidden>
               article
             </span>
