@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { PublicHeader } from '../components/PublicHeader'
-import { useAuth } from '../context/AuthContext'
 import styles from './Landing.module.css'
 
 const components = [
@@ -73,7 +71,6 @@ const capabilities = [
 ]
 
 export function Landing() {
-  const { user } = useAuth()
   const [panel, setPanel] = useState<'components' | 'checks'>('components')
   const [selectedTag, setSelectedTag] = useState(components[0].tag)
   const [held, setHeld] = useState(false)
