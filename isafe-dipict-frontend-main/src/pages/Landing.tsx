@@ -1,190 +1,231 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import campus from '../assets/nac.jpg'
-import campusSeal from '../assets/nac1.jpg'
 import { PublicHeader } from '../components/PublicHeader'
 import { useAuth } from '../context/AuthContext'
-import styles from './gate.module.css'
+import styles from './Landing.module.css'
 
-const slides = [
-  { src: campus, label: 'New Academic Complex' },
-  { src: campusSeal, label: 'IIT Madras' },
+const components = [
+  {
+    tag: 'V-101',
+    type: 'Gate valve',
+    klass: 'Valves and actuators',
+    detail: 'Manual isolation valve on the process line.',
+  },
+  {
+    tag: 'P-101',
+    type: 'Centrifugal pump',
+    klass: 'Process equipment',
+    detail: 'Pump used to transfer process fluid.',
+  },
+  {
+    tag: 'FT-201',
+    type: 'Flow meter',
+    klass: 'Instrumentation',
+    detail: 'Instrument used to measure flow rate.',
+  },
+  {
+    tag: 'RV-101',
+    type: 'Relief valve',
+    klass: 'Safety and relief',
+    detail: 'Device used to release excess pressure.',
+  },
+  {
+    tag: 'HX-101',
+    type: 'Heat exchanger',
+    klass: 'Process equipment',
+    detail: 'Exchanger used to transfer heat between fluids.',
+  },
+  {
+    tag: 'C-101',
+    type: 'Column',
+    klass: 'Process equipment',
+    detail: 'Column used for separation duty.',
+  },
 ]
 
-const notes = [
-  'Indian Institute of Technology Madras',
-  'Department of Chemical Engineering',
-  'ISAFE DEPICT research workspace',
-  'Sign in to open projects and P&ID drawings',
-  'Component summary, tag verification, and venting checks',
-  'Keep each drawing beside its component table',
+const checks = [
+  {
+    title: 'Tag verification',
+    text: 'Compare identified tags with the drawing before the sheet is accepted.',
+  },
+  {
+    title: 'Venting compliance',
+    text: 'Review venting against the same drawing and keep the result with the project.',
+  },
 ]
 
-const stages = [
+const capabilities = [
   {
-    id: 'projects',
-    icon: 'folder_open',
-    title: 'Projects',
-    hint: 'Plant or study records',
-    text: 'Each project holds the site, the drawings, and the checks for one study. Open it from the dashboard after you sign in.',
-    signedOut: { to: '/register', label: 'Register to start' },
-    signedIn: { to: '/projects', label: 'Open projects' },
+    n: '01',
+    title: 'Read the drawing',
+    text: 'Extract components and tags from the P&ID and hold them with the project.',
   },
   {
-    id: 'drawings',
-    icon: 'schema',
-    title: 'Drawings',
-    hint: 'P&ID workspace',
-    text: 'Upload a P&ID and keep the drawing beside the component table. The latest project is the first thing on the dashboard.',
-    signedOut: { to: '/login', label: 'Sign in' },
-    signedIn: { to: '/dashboard', label: 'Go to dashboard' },
+    n: '02',
+    title: 'Review beside the sheet',
+    text: 'Keep the component table next to the drawing so an engineer can correct misses.',
   },
   {
-    id: 'checks',
-    icon: 'fact_check',
-    title: 'Checks',
-    hint: 'Component, tag, venting',
-    text: 'From a project, run component summary, tag verification, and venting compliance against the uploaded drawings.',
-    signedOut: { to: '/login', label: 'Sign in to review' },
-    signedIn: { to: '/dashboard', label: 'Continue work' },
+    n: '03',
+    title: 'Record the checks',
+    text: 'Run tag verification and venting compliance on the same drawing record.',
   },
-] as const
+]
 
 export function Landing() {
   const { user } = useAuth()
-  const [activeId, setActiveId] = useState<(typeof stages)[number]['id']>('projects')
-  const [slide, setSlide] = useState(0)
-  const active = stages.find((stage) => stage.id === activeId) ?? stages[0]
-  const action = user ? active.signedIn : active.signedOut
+  const [panel, setPanel] = useState<'components' | 'checks'>('components')
+  const [selectedTag, setSelectedTag] = useState(components[0].tag)
+  const [held, setHeld] = useState(false)
+  const selected = components.find((item) => item.tag === selectedTag) ?? components[0]
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
+    if (held || panel !== 'components') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = window.setInterval(() => {
-      setSlide((current) => (current + 1) % slides.length)
-    }, 5000)
+      setSelectedTag((current) => {
+        const index = components.findIndex((item) => item.tag === current)
+        return components[(index + 1) % components.length].tag
+      })
+    }, 2800)
     return () => window.clearInterval(id)
-  }, [])
+  }, [held, panel])
 
   return (
     <div className={styles.home}>
       <PublicHeader />
-      <div className={styles.homeBackdrop} aria-hidden>
-        {slides.map((item, index) => (
-          <img
-            key={item.label}
-            src={item.src}
-            alt=""
-            className={index === slide ? styles.homeSlideOn : styles.homeSlide}
-          />
-        ))}
-        <div className={styles.homeVeil} />
-      </div>
-
-      <main className={styles.main}>
-        <div className="flex w-full min-h-0 flex-1 flex-col items-center justify-center">
-        <p className={styles.kicker}>Department of Chemical Engineering</p>
-        <h1 className={styles.title}>ISAFE DEPICT</h1>
-        <p className={styles.lead}>
-          A research workspace for piping and instrumentation diagrams. Choose a step to see where it lives in the
-          project.
-        </p>
-        <div className={styles.heroActions}>
-          {user ? (
-            <Link to="/dashboard" className={styles.primary}>
-              Open dashboard
-            </Link>
-          ) : (
-            <>
-              <Link to="/login" className={styles.primary}>
-                Sign in
-              </Link>
-              <Link to="/register" className={styles.secondary}>
-                Register
-              </Link>
-            </>
-          )}
-          <div className={styles.carousel} role="group" aria-label="Campus photographs">
-            <button
-              type="button"
-              className={styles.carouselBtn}
-              aria-label="Previous photograph"
-              onClick={() => setSlide((current) => (current - 1 + slides.length) % slides.length)}
-            >
-              <span className="material-symbols-outlined" aria-hidden>
-                chevron_left
-              </span>
-            </button>
-            {slides.map((item, index) => (
-              <button
-                key={item.label}
-                type="button"
-                className={index === slide ? styles.carouselDotOn : styles.carouselDot}
-                aria-label={item.label}
-                aria-current={index === slide ? 'true' : undefined}
-                onClick={() => setSlide(index)}
-              />
-            ))}
-            <button
-              type="button"
-              className={styles.carouselBtn}
-              aria-label="Next photograph"
-              onClick={() => setSlide((current) => (current + 1) % slides.length)}
-            >
-              <span className="material-symbols-outlined" aria-hidden>
-                chevron_right
-              </span>
-            </button>
-            <span className={styles.carouselLabel}>{slides[slide]?.label}</span>
+      <main>
+        <section className={styles.hero}>
+          <div className={styles.heroRow}>
+            <div>
+              <p className={styles.kicker}>Research product for industrial P&ID review</p>
+              <h1 className={styles.title}>ISAFE DEPICT</h1>
+              <p className={styles.lead}>
+                Developed at IIT Madras for process and instrumentation engineers. The drawing, the extracted
+                components, and the tag and venting checks stay in one project.
+              </p>
+            </div>
+            {/* <div className={styles.actions}>
+              {user ? (
+                <Link to="/dashboard" className={styles.primary}>
+                  Open dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link to="/login" className={styles.primary}>
+                    Sign in
+                  </Link>
+                  <Link to="/register" className={styles.secondary}>
+                    Create account
+                  </Link>
+                </>
+              )}
+            </div> */}
           </div>
-        </div>
-
-        <div className={styles.stageRail} role="tablist" aria-label="Workspace steps">
-          {stages.map((stage) => {
-            const selected = stage.id === active.id
-            return (
-              <button
-                key={stage.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                className={selected ? styles.stageActive : styles.stage}
-                onClick={() => setActiveId(stage.id)}
-              >
-                <span className={`material-symbols-outlined ${styles.stageIcon}`} aria-hidden>
-                  {stage.icon}
-                </span>
-                <span className={styles.stageTitle}>{stage.title}</span>
-                <span className={styles.stageHint}>{stage.hint}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        <section className={styles.detail} aria-live="polite">
-          <div>
-            <h2 className={styles.detailTitle}>{active.title}</h2>
-            <p className={styles.detailText}>{active.text}</p>
-          </div>
-          <Link to={action.to} className={styles.primary}>
-            {action.label}
-          </Link>
         </section>
 
-        </div>
+        <section className={styles.stage} aria-label="Demonstration workspace">
+          <div className={styles.stageBar}>
+            <span>ISAFE DEPICT workspace</span>
+            <span>Demonstration sheet</span>
+          </div>
+          <div className={styles.stageBody}>
+            <figure className={styles.sheet}>
+              <img src="/data/P-ID_1.jpg" alt="Demonstration piping and instrumentation diagram" />
+              <figcaption>
+                {selected.tag} · {selected.type}
+              </figcaption>
+            </figure>
+            <div className={styles.panel}>
+              <div className={styles.tabs} role="tablist" aria-label="Workspace panels">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={panel === 'components'}
+                  className={panel === 'components' ? styles.tabOn : styles.tab}
+                  onClick={() => setPanel('components')}
+                >
+                  Components
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={panel === 'checks'}
+                  className={panel === 'checks' ? styles.tabOn : styles.tab}
+                  onClick={() => setPanel('checks')}
+                >
+                  Checks
+                </button>
+              </div>
+
+              {panel === 'components' ? (
+                <>
+                  <ul className={styles.compList}>
+                    {components.map((item) => {
+                      const active = item.tag === selected.tag
+                      return (
+                        <li key={item.tag}>
+                          <button
+                            type="button"
+                            className={active ? styles.compOn : styles.comp}
+                            onClick={() => {
+                              setHeld(true)
+                              setSelectedTag(item.tag)
+                            }}
+                          >
+                            <span className={styles.compTag}>{item.tag}</span>
+                            <span className={styles.compType}>{item.type}</span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <div className={styles.detail}>
+                    <p className={styles.detailKicker}>{selected.klass}</p>
+                    <h2 className={styles.detailTitle}>
+                      {selected.tag} · {selected.type}
+                    </h2>
+                    <p className={styles.detailText}>{selected.detail}</p>
+                  </div>
+                </>
+              ) : (
+                <div className={styles.checkList}>
+                  {checks.map((check) => (
+                    <article key={check.title} className={styles.check}>
+                      <h2>{check.title}</h2>
+                      <p>{check.text}</p>
+                      <span>Available in the project</span>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.capabilities} aria-labelledby="capability-title">
+          <h2 id="capability-title" className={styles.sectionTitle}>
+            What the research product does
+          </h2>
+          <div className={styles.capabilityGrid}>
+            {capabilities.map((item) => (
+              <article key={item.n} className={styles.capability}>
+                <span>{item.n}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
 
-      <div className={styles.ticker} aria-label="Important notes">
-        <div className={styles.tickerTrack}>
-          {[0, 1].map((copy) => (
-            <p key={copy} className={styles.tickerCopy}>
-              {notes.map((note) => (
-                <span key={`${copy}-${note}`}>{note}</span>
-              ))}
-            </p>
-          ))}
+      <footer className={styles.footer}>
+        <div>
+          <strong>Indian Institute of Technology Madras</strong>
+          <span>Department of Chemical Engineering</span>
         </div>
-      </div>
+        <p>ISAFE DEPICT · P&ID review for process and instrumentation</p>
+      </footer>
     </div>
   )
 }
